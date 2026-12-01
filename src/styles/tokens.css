@@ -1,0 +1,163 @@
+/*
+ * Design tokens — Material 3 flavour, light + dark.
+ * Every component reads from these variables; change the look here.
+ */
+:root {
+  color-scheme: light;
+
+  /* Color */
+  --bg: #fef7ff;
+  --surface: #ffffff;
+  --ink: #1d1b20;
+  --muted: #49454f;
+  --line: #cac4d0;
+  --line-strong: #79747e;
+  --ph: #e6e0e9;
+  --ph-fill: #ece6f0;
+  --accent: #6750a4;
+  --focus: #6750a4;
+
+  --card-bg: #f7f2fa;
+  --card-hover-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --hero-box-bg: #f3edf7;
+  --float-bg: rgba(254, 247, 255, 0.92);
+  --dialog-bg: #ece6f0;
+  --footer-bg: #f3edf7;
+  --exp-bg: #f3edf7;
+
+  --btn-bg: #6750a4;
+  --btn-fg: #ffffff;
+  --btn2-border: 1px solid #79747e;
+  --btn2-fg: #6750a4;
+
+  --tag-border: 1px solid #cac4d0;
+  --tag-fg: #49454f;
+  --badge-bg: #eaddff;
+  --badge-fg: #21005d;
+
+  --chip-border: 1px solid #79747e;
+  --chip-on-border: 1px solid #e8def8;
+  --chip-on-bg: #e8def8;
+  --chip-on-fg: #1d192b;
+
+  --nav-fg: #49454f;
+  --nav-on-bg: #e8def8;
+  --nav-on-fg: #1d192b;
+
+  --rule: 1px solid #cac4d0;
+
+  /* Thumbnail tones, one per case (cycled) */
+  --tone-0: oklch(0.9 0.05 300);
+  --tone-1: oklch(0.9 0.05 350);
+  --tone-2: oklch(0.9 0.05 60);
+  --tone-3: oklch(0.9 0.05 140);
+  --tone-4: oklch(0.9 0.05 230);
+  --tone-5: oklch(0.9 0.05 270);
+
+  /* Type */
+  --font: 'Roboto Flex', 'Roboto', system-ui, sans-serif;
+  --font-label: var(--font);
+  --label-track: 0.01em;
+  --display-weight: 400;
+  --display-track: -0.01em;
+  --w-med: 500;
+  --body-track: 0.031em;
+
+  --fs-body: 16px;
+  --lh-body: 1.5;
+  --lh-head: 1.2;
+  --fs-display: clamp(40px, 6vw, 57px);
+  --fs-h1: clamp(36px, 5vw, 45px);
+  --fs-h2: clamp(26px, 3vw, 32px);
+  --fs-h3: 22px;
+  --fs-stat: clamp(32px, 3.6vw, 36px);
+  --fs-lead: clamp(18px, 2vw, 22px);
+  --fs-card-title: 22px;
+  --fs-key: 22px;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-label: 14px;
+
+  /* Shape */
+  --r-card: 12px;
+  --r-btn: 100px;
+  --r-chip: 8px;
+  --r-badge: 8px;
+  --r-xl: 28px;
+  --r-dialog: 28px;
+  --nav-r: 100px;
+
+  /* Components */
+  --btn-h: 44px;
+  --btn-px: 24px;
+  --btn-fs: 14px;
+  --btn-track: 0.007em;
+  --tag-fs: 14px;
+  --tag-py: 5px;
+  --tag-px: 12px;
+  --badge-fs: 12px;
+  --badge-weight: 500;
+  --nav-fs: 14px;
+  --nav-weight: 500;
+  --nav-px: 16px;
+  --card-pad: 16px;
+  --card-gap: 8px;
+  --header-h: 64px;
+  --focus-w: 3px;
+  --focus-off: 2px;
+
+  /* Layout */
+  --page-max: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #141218;
+  --surface: #1d1b20;
+  --ink: #e6e0e9;
+  --muted: #cac4d0;
+  --line: #49454f;
+  --line-strong: #938f99;
+  --ph: #36343b;
+  --ph-fill: #2b2930;
+  --accent: #d0bcff;
+  --focus: #d0bcff;
+
+  --card-bg: #1d1b20;
+  --card-hover-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
+  --hero-box-bg: #211f26;
+  --float-bg: rgba(20, 18, 24, 0.92);
+  --dialog-bg: #2b2930;
+  --footer-bg: #1d1b20;
+  --exp-bg: #211f26;
+
+  --btn-bg: #d0bcff;
+  --btn-fg: #381e72;
+  --btn2-border: 1px solid #938f99;
+  --btn2-fg: #d0bcff;
+
+  --tag-border: 1px solid #49454f;
+  --tag-fg: #cac4d0;
+  --badge-bg: #4f378b;
+  --badge-fg: #eaddff;
+
+  --chip-border: 1px solid #938f99;
+  --chip-on-border: 1px solid #4a4458;
+  --chip-on-bg: #4a4458;
+  --chip-on-fg: #e8def8;
+
+  --nav-fg: #cac4d0;
+  --nav-on-bg: #4a4458;
+  --nav-on-fg: #e8def8;
+
+  --rule: 1px solid #49454f;
+
+  --tone-0: oklch(0.36 0.06 300);
+  --tone-1: oklch(0.36 0.06 350);
+  --tone-2: oklch(0.36 0.06 60);
+  --tone-3: oklch(0.36 0.06 140);
+  --tone-4: oklch(0.36 0.06 230);
+  --tone-5: oklch(0.36 0.06 270);
+}

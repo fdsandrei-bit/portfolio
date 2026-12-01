@@ -1,0 +1,130 @@
+import { useState } from 'react';
+import { CaseGrid } from '../components/CaseCard';
+import { HeroCarousel } from '../components/HeroCarousel';
+import { LinkedInButton } from '../components/primitives';
+import { EMAIL } from '../content/strings';
+import { useApp } from '../lib/app-context';
+import { allCases } from '../lib/case-card';
+import { useReducedMotion, useWide } from '../lib/hooks';
+import { href } from '../lib/router';
+
+const FEATURED_COUNT = 6;
+
+export function Home() {
+  const { t, lang, copyEmail, copyLabel } = useApp();
+  const wide = useWide();
+  const cases = allCases(lang);
+
+  return (
+    <div className="container">
+      <section aria-labelledby="hero-title" className="hero">
+        <div className="hero__box">
+          <p className="label">{t.hero.eyebrow}</p>
+          <h1 id="hero-title" className="hero__title">
+            {t.hero.h1}
+          </h1>
+          <p className="hero__sub">{t.hero.sub}</p>
+          <div className="btn-row">
+            <a className="btn btn--primary" href={href(lang, 'work')}>
+              {t.hero.cta} →
+            </a>
+            <LinkedInButton />
+          </div>
+        </div>
+        {wide && <HeroCarousel cases={cases} />}
+      </section>
+
+      <section aria-labelledby="hl-title" className="highlights">
+        <h2 id="hl-title" className="section-label">
+          {t.hlTitle}
+        </h2>
+        <dl className="stat-grid">
+          {t.hl.map(([v, l]) => (
+            <div key={l} className="stat">
+              <dt>{l}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="feat-title" className="featured">
+        <div className="featured__head">
+          <div>
+            <p className="label">{t.thread}</p>
+            <h2 id="feat-title" className="h2">
+              {t.featTitle}
+            </h2>
+          </div>
+          <a className="text-link" href={href(lang, 'work')}>
+            {t.allWork} →
+          </a>
+        </div>
+        <CaseGrid as="ol" cases={cases.slice(0, FEATURED_COUNT)} />
+      </section>
+
+      <ExperimentalZone />
+
+      <section aria-labelledby="hc-title" className="contact-block">
+        <div>
+          <h2 id="hc-title" className="h2">
+            {t.contactBlock.title}
+          </h2>
+          <p className="lead">{t.openTo}</p>
+        </div>
+        <div className="btn-row">
+          <a className="btn btn--primary" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+          <button type="button" className="btn btn--secondary" onClick={copyEmail}>
+            {copyLabel}
+          </button>
+          <LinkedInButton />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/** Swappable module for motion experiments; nothing essential lives here. */
+function ExperimentalZone() {
+  const { t } = useApp();
+  const reduced = useReducedMotion();
+  const [motion, setMotion] = useState(true);
+  const running = motion && !reduced;
+
+  return (
+    <section aria-labelledby="exp-title" className="exp">
+      <div className="exp__copy">
+        <p className="eyebrow" style={{ fontSize: 'var(--fs-sm)' }}>
+          {t.exp.label}
+        </p>
+        <h2 id="exp-title" className="h3">
+          {t.exp.title}
+        </h2>
+        <p className="muted">{t.exp.desc}</p>
+        <p className="muted" style={{ fontSize: 'var(--fs-sm)' }}>
+          <strong style={{ color: 'var(--ink)', fontWeight: 'var(--w-med)' }}>{t.exp.staticLbl}</strong> {t.exp.static}
+        </p>
+      </div>
+      <div className="exp__aside">
+        <div className="exp__viz">
+          <div aria-hidden="true" className={`exp__squares${running ? '' : ' is-paused'}`}>
+            {[0, 1, 2, 3, 4, 5].map((k) => (
+              <span key={k} style={{ animationDelay: `${k * 0.16}s` }} />
+            ))}
+          </div>
+        </div>
+        {reduced ? (
+          <p className="label" style={{ fontSize: 'var(--fs-sm)' }}>
+            {t.exp.reducedNote}
+          </p>
+        ) : (
+          <button type="button" className="btn btn--secondary btn--label" aria-pressed={!motion} onClick={() => setMotion((m) => !m)}>
+            {motion ? t.exp.pauseOn : t.exp.pauseOff}
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}

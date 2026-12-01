@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andrei Levandoski — Senior Product Designer</title>
+    <meta name="description" content="Senior Product Designer / UX Lead. Scalable platforms and design systems for global B2B and enterprise teams." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&display=swap" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      (function () {
+        var th = 'light';
+        try { th = localStorage.getItem('al.theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+        document.documentElement.setAttribute('data-theme', th);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

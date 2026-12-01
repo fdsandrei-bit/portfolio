@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react';
+import { useApp } from '../lib/app-context';
+import { useWide } from '../lib/hooks';
+import { href, type Page } from '../lib/router';
+import { LampCord } from './LampCord';
+import { LangSwitch } from './LangSwitch';
+import { LinkedInIcon, ThemeToggle } from './primitives';
+
+const NAV: Page[] = ['home', 'work', 'about', 'contact'];
+
+export function Header() {
+  const { t, lang, route } = useApp();
+  const wide = useWide();
+  const [menu, setMenu] = useState(false);
+  const current = route.page === 'case' ? 'work' : route.page;
+
+  // Close the menu on navigation, on Escape, and when the layout widens.
+  useEffect(() => setMenu(false), [route, wide]);
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menu]);
+
+  const items = NAV.map((k) => (
+    <li key={k}>
+      <a href={href(lang, k)} aria-current={current === k ? 'page' : undefined}>
+        {t.nav[k as keyof typeof t.nav]}
+      </a>
+    </li>
+  ));
+
+  return (
+    <header className="site-header">
+      <div className={`site-header__bar${menu && !wide ? ' is-open' : ''}`}>
+        <div className="site-header__row">
+          {wide ? (
+            <>
+              <nav aria-label={t.navLabel} className="site-nav">
+                <ul className="list-reset">{items}</ul>
+              </nav>
+              <span aria-hidden="true" className="site-header__divider" />
+              <LangSwitch className="lang-link" />
+              <LinkedInIcon />
+              <LampCord />
+            </>
+          ) : (
+            <>
+              <a
+                className="site-header__home"
+                href={href(lang, 'home')}
+                aria-current={route.page === 'home' ? 'page' : undefined}
+              >
+                {t.nav.home}
+              </a>
+              <LinkedInIcon />
+              <button
+                type="button"
+                className="menu-btn"
+                aria-expanded={menu}
+                aria-controls="mobile-menu"
+                onClick={() => setMenu((m) => !m)}
+              >
+                {menu ? t.close : t.menu}
+              </button>
+            </>
+          )}
+        </div>
+        {!wide && menu && (
+          <div id="mobile-menu" className="mobile-menu">
+            <nav aria-label={t.navLabel}>
+              <ul className="list-reset">{items}</ul>
+            </nav>
+            <div className="mobile-menu__prefs">
+              <LangSwitch className="btn-quiet" />
+              <ThemeToggle className="btn-quiet" />
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
