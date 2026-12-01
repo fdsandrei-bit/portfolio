@@ -5,7 +5,7 @@ export type Lang = 'en' | 'pt';
 export const LANGS: Lang[] = ['en', 'pt'];
 
 export const EMAIL = 'fds.andrei@gmail.com';
-export const LINKEDIN = 'https://www.linkedin.com/in/ferreiraandrei';
+export const LINKEDIN = 'https://www.linkedin.com/in/ferreiraandrei/';
 
 export const TAGS: Record<TagKey, Record<Lang, string>> = {
   strategy: { en: 'Strategy', pt: 'Estratégia' },
