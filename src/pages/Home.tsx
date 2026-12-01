@@ -7,6 +7,7 @@ import { useApp } from '../lib/app-context';
 import { allCases } from '../lib/case-card';
 import { useReducedMotion, useWide } from '../lib/hooks';
 import { href } from '../lib/router';
+import { Icon } from '../components/Icon';
 
 const FEATURED_COUNT = 6;
 
@@ -26,7 +27,8 @@ export function Home() {
           <p className="hero__sub">{t.hero.sub}</p>
           <div className="btn-row">
             <a className="btn btn--primary" href={href(lang, 'work')}>
-              {t.hero.cta} →
+              {t.hero.cta}
+              <Icon name="chevron_right" />
             </a>
             <LinkedInButton />
           </div>
@@ -57,7 +59,8 @@ export function Home() {
             </h2>
           </div>
           <a className="text-link" href={href(lang, 'work')}>
-            {t.allWork} →
+            {t.allWork}
+            <Icon name="chevron_right" />
           </a>
         </div>
         <CaseGrid as="ol" cases={cases.slice(0, FEATURED_COUNT)} />

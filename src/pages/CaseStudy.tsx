@@ -6,6 +6,7 @@ import { CASES, CONTENT, ORDER, type PairItem, type Slug } from '../content/case
 import { useApp } from '../lib/app-context';
 import { useDesktop, useReducedMotion } from '../lib/hooks';
 import { href } from '../lib/router';
+import { Icon } from '../components/Icon';
 
 /** "Title: body" → bold title + body (only when the colon comes early). */
 const splitStep = (s: string): [string, string] => {
@@ -225,16 +226,23 @@ export function CaseStudy({ slug }: { slug: Slug }) {
 
           <nav aria-label={t.cs.caseNav} className="case-nav">
             <a href={href(lang, 'case', prev)}>
-              <span className="eyebrow">← {t.cs.prev}</span>
+              <span className="eyebrow case-nav__dir">
+                <Icon name="chevron_left" />
+                {t.cs.prev}
+              </span>
               <span>{CASES[prev].name}</span>
             </a>
             <a href={href(lang, 'case', next)}>
-              <span className="eyebrow">{t.cs.next} →</span>
+              <span className="eyebrow case-nav__dir">
+                {t.cs.next}
+                <Icon name="chevron_right" />
+              </span>
               <span>{CASES[next].name}</span>
             </a>
           </nav>
           <a className="back-link" href={href(lang, 'work')}>
-            ← {t.cs.back}
+            <Icon name="chevron_left" />
+            {t.cs.back}
           </a>
         </div>
       </div>

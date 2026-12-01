@@ -153,10 +153,22 @@ p {
   outline: none;
 }
 
+/* ---------- Icons (Material Symbols, see components/Icon.tsx) ---------- */
+.icon {
+  width: var(--icon-size, 18px);
+  height: var(--icon-size, 18px);
+  flex: none;
+  fill: currentColor;
+}
+.icon--lg {
+  --icon-size: 24px;
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: var(--btn-h);
   padding: 0 var(--btn-px);
   border-radius: var(--r-btn);
@@ -1737,4 +1749,22 @@ p {
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.15s;
+}
+
+/* M3 buttons with a trailing icon use 16px padding on the icon side. */
+.btn:has(> .icon:last-child) {
+  padding-right: 16px;
+}
+.text-link,
+.back-link {
+  gap: 4px;
+}
+.case-nav__dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  --icon-size: 16px;
+}
+.case-nav a:last-child .case-nav__dir {
+  align-self: flex-end;
 }

@@ -7,6 +7,7 @@ import { LinkedInButton } from '../components/primitives';
 import { CASES, type Slug } from '../content/cases';
 import { useApp } from '../lib/app-context';
 import { href } from '../lib/router';
+import { Icon } from '../components/Icon';
 
 const AI_CASES: Slug[] = ['xis-design-system', 'discovery-dashboard'];
 const SECTIONS = ['skills', 'tools', 'education', 'languages'] as const;
@@ -36,7 +37,8 @@ export function About() {
           <div className="btn-row">
             <LinkedInButton />
             <a className="btn btn--primary" href={href(lang, 'contact')}>
-              {t.nav.contact} →
+              {t.nav.contact}
+              <Icon name="chevron_right" />
             </a>
             <button type="button" className="btn btn--disabled" aria-disabled="true">
               {t.about.cv}
@@ -67,7 +69,7 @@ export function About() {
               <li key={s}>
                 <a href={href(lang, 'case', s)}>
                   {CASES[s].name}
-                  <span aria-hidden="true">→</span>
+                  <Icon name="chevron_right" />
                 </a>
               </li>
             ))}

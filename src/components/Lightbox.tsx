@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { IMG_AR } from '../content/cases';
 import { useApp } from '../lib/app-context';
+import { Icon } from './Icon';
 
 export type LightboxImage = { src: string; alt: string; caption: string };
 
@@ -66,13 +67,13 @@ export function Lightbox({ images, index, onIndex, onClose }: Props) {
           {multi && (
             <span className="lightbox__pager">
               <button type="button" className="lightbox__arrow" onClick={() => step(-1)} aria-label={t.lightbox.prev} title="←">
-                ←
+                <Icon name="chevron_left" className="icon--lg" />
               </button>
               <span aria-live="polite" className="lightbox__pos">
                 {index + 1} / {images.length}
               </span>
               <button type="button" className="lightbox__arrow" onClick={() => step(1)} aria-label={t.lightbox.next} title="→">
-                →
+                <Icon name="chevron_right" className="icon--lg" />
               </button>
             </span>
           )}
