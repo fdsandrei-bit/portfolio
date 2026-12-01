@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/app-context';
 import { useWide } from '../lib/hooks';
 import { href, type Page } from '../lib/router';
@@ -14,6 +14,7 @@ export function Header() {
   const wide = useWide();
   const [menu, setMenu] = useState(false);
   const current = route.page === 'case' ? 'work' : route.page;
+  const menuBtn = useRef<HTMLButtonElement>(null);
 
   // Close the menu on navigation, on Escape, and when the layout widens.
   useEffect(() => setMenu(false), [route, wide]);
@@ -48,30 +49,35 @@ export function Header() {
               <LampCord />
             </>
           ) : (
-            <>
+            <div className="site-header__compact">
+              <Liquid activeIndex={menu ? 2 : route.page === 'home' ? 0 : -1} />
               <a
                 className="site-header__home"
                 href={href(lang, 'home')}
                 aria-current={route.page === 'home' ? 'page' : undefined}
+                data-liquid-item
               >
                 {t.nav.home}
               </a>
-              <LinkedInIcon />
+              <LinkedInIcon liquid />
               <button
+                ref={menuBtn}
                 type="button"
                 className="menu-btn"
+                data-liquid-item
                 aria-expanded={menu}
                 aria-controls="mobile-menu"
                 onClick={() => setMenu((m) => !m)}
               >
                 {menu ? t.close : t.menu}
               </button>
-            </>
+            </div>
           )}
         </div>
         {!wide && menu && (
           <div id="mobile-menu" className="mobile-menu">
-            <nav aria-label={t.navLabel}>
+            <nav aria-label={t.navLabel} className="mobile-menu__nav">
+              <Liquid activeIndex={NAV.indexOf(current)} from={menuBtn} />
               <ul className="list-reset">{items}</ul>
             </nav>
             <div className="mobile-menu__prefs">

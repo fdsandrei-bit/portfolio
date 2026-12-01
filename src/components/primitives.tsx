@@ -18,10 +18,10 @@ export function LinkedInButton() {
 }
 
 /** The bordered "in" mark used in the header. */
-export function LinkedInIcon() {
+export function LinkedInIcon({ liquid }: { liquid?: boolean }) {
   const { t } = useApp();
   return (
-    <a className="li-link" href={LINKEDIN} target="_blank" rel="noopener" aria-label={t.liLabel}>
+    <a className="li-link" href={LINKEDIN} target="_blank" rel="noopener" aria-label={t.liLabel} data-liquid-item={liquid || undefined}>
       <span aria-hidden="true">in</span>
     </a>
   );

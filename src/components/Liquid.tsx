@@ -14,8 +14,10 @@
  * (which needs `position: relative`), mark each item with `data-liquid-item`
  * and keep items above the layer (`position: relative; z-index: 1`).
  * Colours come from --liquid-on and --liquid-hover set on the container.
+ * Pass `from` (an element outside the container, e.g. the button that opened
+ * a menu) to have the active blob drip out of it when the layer mounts.
  */
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 
 type Box = { l: number; t: number; r: number; b: number };
 type Blob = Box & { tr: string };
@@ -44,7 +46,7 @@ const collapse = (b: Box): Box => {
   return { l: cx, r: cx, t: cy, b: cy };
 };
 
-export function Liquid({ activeIndex }: { activeIndex: number }) {
+export function Liquid({ activeIndex, from }: { activeIndex: number; from?: RefObject<HTMLElement | null> }) {
   const filterId = `goo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const layerRef = useRef<HTMLDivElement>(null);
   const containerOf = () => layerRef.current?.parentElement ?? null;
@@ -54,23 +56,25 @@ export function Liquid({ activeIndex }: { activeIndex: number }) {
   const [moving, setMoving] = useState(false);
   const prev = useRef<{ active: Box | null; hover: Box | null; tail: Box | null }>({ active: null, hover: null, tail: null });
   const movingTimer = useRef<number>(undefined);
+  const [entering, setEntering] = useState(!!from);
+  const source = useRef<Box | null>(null);
 
   // Measure item boxes relative to the container's padding box.
   const measure = useCallback(() => {
     const c = containerOf();
     if (!c) return;
     const cr = c.getBoundingClientRect();
+    const rel = (el: Element): Box => {
+      const r = el.getBoundingClientRect();
+      const l = r.left - cr.left - c.clientLeft;
+      const t = r.top - cr.top - c.clientTop;
+      return { l, t, r: l + r.width, b: t + r.height };
+    };
+    if (from?.current && !source.current) source.current = rel(from.current);
     const items = [...c.querySelectorAll<HTMLElement>('[data-liquid-item]')];
     setSize({ w: c.clientWidth, h: c.clientHeight });
-    setBoxes(
-      items.map((el) => {
-        const r = el.getBoundingClientRect();
-        const l = r.left - cr.left - c.clientLeft;
-        const t = r.top - cr.top - c.clientTop;
-        return { l, t, r: l + r.width, b: t + r.height };
-      }),
-    );
-  }, []);
+    setBoxes(items.map(rel));
+  }, [from]);
 
   useLayoutEffect(() => {
     measure();
@@ -125,7 +129,15 @@ export function Liquid({ activeIndex }: { activeIndex: number }) {
     return () => window.clearTimeout(movingTimer.current);
   }, [activeIndex]);
 
-  const activeBox = boxes[activeIndex] ?? null;
+  // Entering: show the active blob on the source first, then let it flow in.
+  useEffect(() => {
+    if (!entering || !boxes.length) return;
+    let id = requestAnimationFrame(() => (id = requestAnimationFrame(() => setEntering(false))));
+    return () => cancelAnimationFrame(id);
+  }, [entering, boxes.length]);
+
+  const target = boxes[activeIndex] ?? null;
+  const activeBox = entering && source.current && target ? source.current : target;
   const hoverTarget = boxes[hover] ?? null;
   // With no hover, the hover blob is absorbed into the active item (or vanishes in place).
   const hoverBox = hoverTarget ?? (activeBox ? collapse(activeBox) : prev.current.hover ? collapse(prev.current.hover) : null);
