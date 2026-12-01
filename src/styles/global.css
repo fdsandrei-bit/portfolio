@@ -1667,3 +1667,52 @@ p {
 .liquid__blob--on.is-moving {
   transform: scaleY(0.78);
 }
+
+/* ---------- Page transitions ---------- */
+/* New page: its top-level blocks rise and fade in, one after another. */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.page > * > * {
+  animation: pageIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+.page > * > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+.page > * > :nth-child(3) {
+  animation-delay: 0.22s;
+}
+.page > * > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+.page > * > :nth-child(n + 5) {
+  animation-delay: 0.34s;
+}
+
+/* Old page (View Transitions API): fades out with a slight lift.
+   The header and footer stay put; only <main> animates. */
+.main {
+  view-transition-name: page;
+}
+@keyframes pageOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+::view-transition-old(page) {
+  animation: pageOut 0.15s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(page) {
+  animation: none;
+}
+::view-transition-group(page) {
+  animation-duration: 0.15s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.15s;
+}

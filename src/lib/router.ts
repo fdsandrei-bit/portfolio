@@ -3,6 +3,7 @@
  * Hash URLs keep the site deployable to any static host without rewrites.
  */
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { isSlug, type Slug } from '../content/cases';
 import type { Lang } from '../content/strings';
 import { store } from './storage';
@@ -54,7 +55,19 @@ export function useRoute(): Route {
     return r;
   });
   useEffect(() => {
-    const onHash = () => setRoute(parse(location.hash));
+    // Page change: the old page is snapshotted and animated out by the View
+    // Transitions API where supported (see styles: ::view-transition-*); the
+    // new page's blocks animate in with CSS (.page).
+    const onHash = () => {
+      const next = parse(location.hash);
+      const update = () => {
+        window.scrollTo(0, 0);
+        flushSync(() => setRoute(next));
+      };
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !reduced) document.startViewTransition(update);
+      else update();
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);

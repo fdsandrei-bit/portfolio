@@ -26,7 +26,7 @@ function PageFor({ route }: { route: Route }) {
     case 'work':
       return <Work />;
     case 'case':
-      return <CaseStudy key={route.slug} slug={route.slug!} />;
+      return <CaseStudy slug={route.slug!} />;
     case 'about':
       return <About />;
     case 'contact':
@@ -65,7 +65,10 @@ export function App() {
         </a>
         <Header />
         <main id="main" tabIndex={-1} ref={mainRef} className="main">
-          <PageFor route={route} />
+          {/* Keyed so each navigation remounts and replays the entrance. */}
+          <div className="page" key={`${route.lang}/${route.page}/${route.slug ?? ''}`}>
+            <PageFor route={route} />
+          </div>
         </main>
         <Footer />
         <CoffeeGame />
