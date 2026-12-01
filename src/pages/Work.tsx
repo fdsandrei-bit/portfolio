@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { CaseGrid } from '../components/CaseCard';
-import { Liquid } from '../components/Liquid';
 import type { TagKey, Track } from '../content/cases';
 import { TAGS } from '../content/strings';
 import { useApp } from '../lib/app-context';
@@ -34,12 +33,11 @@ export function Work() {
       </div>
 
       <div role="group" aria-labelledby="filter-lbl" className="filter-bar">
-        <Liquid activeIndex={filters.findIndex((f) => f.key === tag)} />
         <span id="filter-lbl" className="filter-bar__label">
           {t.work.filter}
         </span>
         {filters.map((f) => (
-          <button key={f.label} type="button" className="chip" data-liquid-item aria-pressed={tag === f.key} onClick={() => choose(f.key)}>
+          <button key={f.label} type="button" className="chip" aria-pressed={tag === f.key} onClick={() => choose(f.key)}>
             {f.label}
           </button>
         ))}

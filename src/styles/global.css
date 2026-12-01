@@ -272,15 +272,11 @@ p {
   cursor: pointer;
 }
 .chip {
-  position: relative;
-  z-index: 1;
-  transition: color 0.3s, border-color 0.3s 0.15s;
-}
-.chip:hover {
-  color: var(--chip-on-fg);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .chip[aria-pressed='true'] {
-  border-color: transparent;
+  border: var(--chip-on-border);
+  background: var(--chip-on-bg);
   color: var(--chip-on-fg);
 }
 
@@ -932,9 +928,6 @@ p {
   margin-bottom: 36px;
 }
 .filter-bar {
-  position: relative;
-  --liquid-on: var(--chip-on-bg);
-  --liquid-hover: color-mix(in srgb, var(--chip-on-bg) 50%, var(--bg));
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -1708,9 +1701,6 @@ p {
 .liquid__blob {
   position: absolute;
   border-radius: 999px;
-}
-.filter-bar .liquid__blob {
-  border-radius: var(--r-chip);
 }
 .liquid__blob--on,
 .liquid__blob--tail {
