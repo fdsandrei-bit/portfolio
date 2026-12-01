@@ -20,9 +20,9 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 type Box = { l: number; t: number; r: number; b: number };
 type Blob = Box & { tr: string };
 
-const LEAD = '0.28s cubic-bezier(.3,.8,.4,1)';
-const TRAIL = '0.5s cubic-bezier(.65,0,.25,1)';
-const TAIL = '0.62s cubic-bezier(.65,0,.25,1) .03s';
+const LEAD = '0.25s cubic-bezier(.3,.8,.4,1)';
+const TRAIL = '0.45s cubic-bezier(.65,0,.25,1)';
+const TAIL = '0.56s cubic-bezier(.65,0,.25,1) .03s';
 
 /** Per-edge transitions: the edges facing the direction of travel lead. */
 function flow(from: Box | null, to: Box, tail = false): string {
@@ -121,7 +121,7 @@ export function Liquid({ activeIndex }: { activeIndex: number }) {
     lastActive.current = activeIndex;
     setMoving(true);
     window.clearTimeout(movingTimer.current);
-    movingTimer.current = window.setTimeout(() => setMoving(false), 300);
+    movingTimer.current = window.setTimeout(() => setMoving(false), 270);
     return () => window.clearTimeout(movingTimer.current);
   }, [activeIndex]);
 
@@ -130,7 +130,7 @@ export function Liquid({ activeIndex }: { activeIndex: number }) {
   // With no hover, the hover blob is absorbed into the active item (or vanishes in place).
   const hoverBox = hoverTarget ?? (activeBox ? collapse(activeBox) : prev.current.hover ? collapse(prev.current.hover) : null);
 
-  const active: Blob | null = activeBox && { ...activeBox, tr: flow(prev.current.active, activeBox) + ', transform .25s ease' };
+  const active: Blob | null = activeBox && { ...activeBox, tr: flow(prev.current.active, activeBox) + ', transform .22s ease' };
   const tail: Blob | null = activeBox && { ...activeBox, tr: flow(prev.current.tail, activeBox, true) };
   const hov: Blob | null = hoverBox && { ...hoverBox, tr: flow(prev.current.hover, hoverBox) };
 
