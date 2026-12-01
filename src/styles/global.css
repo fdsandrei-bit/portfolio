@@ -767,10 +767,11 @@ p {
 .highlights .section-label {
   margin-bottom: 20px;
 }
+/* 4 columns on desktop, 2×2 on tablet, stacked on phone; dividers only between items. */
 .stat-grid {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .stat {
   padding: 16px 20px 16px 0;
@@ -782,6 +783,27 @@ p {
 .stat + .stat {
   border-left: 1px solid var(--line);
   padding-left: 20px;
+}
+@media (max-width: 999px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+  .stat:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 559px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .stat + .stat {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 .stat dt {
   color: var(--muted);
