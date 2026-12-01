@@ -44,7 +44,13 @@ export function parse(hash: string): Route & { redirect?: boolean } {
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => {
     const r = parse(location.hash);
-    if (r.redirect) history.replaceState(null, '', href(r.lang, 'home'));
+    if (r.redirect) {
+      try {
+        history.replaceState(null, '', href(r.lang, 'home'));
+      } catch {
+        /* sandboxed iframes may block this; the route still renders */
+      }
+    }
     return r;
   });
   useEffect(() => {
