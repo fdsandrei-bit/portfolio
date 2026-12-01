@@ -8,7 +8,6 @@ import { CASES, type Slug } from '../content/cases';
 import { useApp } from '../lib/app-context';
 import { href } from '../lib/router';
 import { Icon } from '../components/Icon';
-import { PrimaryLink } from '../components/PrimaryLink';
 
 const AI_CASES: Slug[] = ['xis-design-system', 'discovery-dashboard'];
 const SECTIONS = ['skills', 'tools', 'education', 'languages'] as const;
@@ -37,10 +36,10 @@ export function About() {
           <PlaceholderLines widths={['100%', '92%', '66%']} />
           <div className="btn-row">
             <LinkedInButton />
-            <PrimaryLink href={href(lang, 'contact')}>
+            <a className="btn btn--primary" href={href(lang, 'contact')}>
               {t.nav.contact}
               <Icon name="chevron_right" />
-            </PrimaryLink>
+            </a>
             <button type="button" className="btn btn--disabled" aria-disabled="true">
               {t.about.cv}
             </button>

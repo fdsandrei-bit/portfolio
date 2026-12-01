@@ -188,10 +188,7 @@ p {
   color: var(--btn-fg);
 }
 
-/* Jelly hover on primary buttons: transform driven by components/PrimaryLink.tsx. */
-.btn--primary {
-  transform-origin: 50% 50%;
-}
+/* Buttons wobble like jelly on hover; the transform is driven by lib/jelly.ts. */
 
 .btn--secondary {
   border: var(--btn2-border);

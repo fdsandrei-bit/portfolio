@@ -8,7 +8,6 @@ import { allCases } from '../lib/case-card';
 import { useReducedMotion, useWide } from '../lib/hooks';
 import { href } from '../lib/router';
 import { Icon } from '../components/Icon';
-import { PrimaryLink } from '../components/PrimaryLink';
 
 const FEATURED_COUNT = 6;
 
@@ -27,10 +26,10 @@ export function Home() {
           </h1>
           <p className="hero__sub">{t.hero.sub}</p>
           <div className="btn-row">
-            <PrimaryLink href={href(lang, 'work')}>
+            <a className="btn btn--primary" href={href(lang, 'work')}>
               {t.hero.cta}
               <Icon name="chevron_right" />
-            </PrimaryLink>
+            </a>
             <LinkedInButton />
           </div>
         </div>
@@ -77,9 +76,9 @@ export function Home() {
           <p className="lead">{t.openTo}</p>
         </div>
         <div className="btn-row">
-          <PrimaryLink href={`mailto:${EMAIL}`}>
+          <a className="btn btn--primary" href={`mailto:${EMAIL}`}>
             {EMAIL}
-          </PrimaryLink>
+          </a>
           <button type="button" className="btn btn--secondary" onClick={copyEmail}>
             {copyLabel}
           </button>
