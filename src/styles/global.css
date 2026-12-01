@@ -188,44 +188,11 @@ p {
   color: var(--btn-fg);
 }
 
-/* Interactive liquid primary button (see components/PrimaryLink.tsx). */
-.liquid-btn {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-}
-.liquid-btn__body {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.liquid-btn__pill {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-btn);
-  background: var(--btn-bg);
+/* Jelly hover on primary buttons: transform driven by components/PrimaryLink.tsx. */
+.btn--primary {
   transform-origin: 50% 50%;
 }
-.liquid-btn__drop {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--d, 48px);
-  height: var(--d, 48px);
-  border-radius: 50%;
-  background: var(--btn-bg);
-  transform: translate(-50%, -50%) scale(0);
-}
-.liquid-btn__gloss {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: var(--r-btn);
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle 46px at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.28), transparent 70%);
-}
+
 .btn--secondary {
   border: var(--btn2-border);
   background: transparent;
