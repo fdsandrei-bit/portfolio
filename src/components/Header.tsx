@@ -4,6 +4,7 @@ import { useWide } from '../lib/hooks';
 import { href, type Page } from '../lib/router';
 import { LampCord } from './LampCord';
 import { LangSwitch } from './LangSwitch';
+import { Liquid } from './Liquid';
 import { LinkedInIcon, ThemeToggle } from './primitives';
 
 const NAV: Page[] = ['home', 'work', 'about', 'contact'];
@@ -25,7 +26,7 @@ export function Header() {
 
   const items = NAV.map((k) => (
     <li key={k}>
-      <a href={href(lang, k)} aria-current={current === k ? 'page' : undefined}>
+      <a href={href(lang, k)} aria-current={current === k ? 'page' : undefined} data-liquid-item>
         {t.nav[k as keyof typeof t.nav]}
       </a>
     </li>
@@ -38,6 +39,7 @@ export function Header() {
           {wide ? (
             <>
               <nav aria-label={t.navLabel} className="site-nav">
+                <Liquid activeIndex={NAV.indexOf(current)} />
                 <ul className="list-reset">{items}</ul>
               </nav>
               <span aria-hidden="true" className="site-header__divider" />
