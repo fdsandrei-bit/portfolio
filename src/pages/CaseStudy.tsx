@@ -7,6 +7,7 @@ import { useApp } from '../lib/app-context';
 import { useDesktop, useReducedMotion } from '../lib/hooks';
 import { href } from '../lib/router';
 import { Icon } from '../components/Icon';
+import { Liquid } from '../components/Liquid';
 
 /** "Title: body" → bold title + body (only when the colon comes early). */
 const splitStep = (s: string): [string, string] => {
@@ -80,7 +81,7 @@ export function CaseStudy({ slug }: { slug: Slug }) {
   const tocItems = (cls?: string) =>
     toc.map(([id, label]) => (
       <li key={id} className={cls}>
-        <a href={`#${id}`} onClick={jump(id)}>
+        <a href={`#${id}`} onClick={jump(id)} data-liquid-item>
           {label}
         </a>
       </li>
@@ -134,7 +135,10 @@ export function CaseStudy({ slug }: { slug: Slug }) {
           ) : (
             <details className="toc-details">
               <summary>{t.cs.toc}</summary>
-              <ol className="list-reset">{tocItems()}</ol>
+              <div className="toc-details__list">
+                <Liquid activeIndex={-1} />
+                <ol className="list-reset">{tocItems()}</ol>
+              </div>
             </details>
           )}
         </aside>

@@ -1217,29 +1217,56 @@ p {
 }
 .toc-details {
   border: 1px solid var(--line);
-  border-radius: var(--r-btn);
+  border-radius: 999px;
   background: var(--surface);
+}
+/* Open: same pattern as the open mobile menu (28px container, 16px items, liquid hover). */
+.toc-details[open] {
+  border-radius: 28px;
 }
 .toc-details summary {
   min-height: 48px;
   display: flex;
   align-items: center;
-  padding: 0 16px;
+  padding: 0 20px;
   cursor: pointer;
   font-family: var(--font-label);
   font-size: var(--fs-label);
+  list-style: none;
 }
-.toc-details ol {
-  padding: 0 16px 12px;
+.toc-details summary::-webkit-details-marker {
+  display: none;
 }
-.toc-details li {
-  border-top: 1px solid var(--line);
+.toc-details[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.toc-details__list {
+  position: relative;
+  margin: 8px;
+  --liquid-on: var(--nav-on-bg);
+  --liquid-hover: color-mix(in srgb, var(--nav-on-bg) 55%, var(--surface));
+}
+.toc-details__list .liquid__blob {
+  border-radius: 16px;
+}
+.toc-details__list ol {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 .toc-details a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
+  padding: 0 12px;
   text-decoration: none;
+  color: var(--nav-fg);
+  transition: color 0.3s;
+}
+.toc-details a:hover {
+  color: var(--nav-on-fg);
 }
 .cs-main {
   flex: 999 1 0%;
