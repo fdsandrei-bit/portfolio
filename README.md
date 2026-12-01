@@ -17,6 +17,6 @@ npm run preview   # serve the build
 - `src/styles/global.css` — component styles.
 - `src/components/` — header (with the pull-cord theme switch), footer, case card, device mockups, lightbox, coffee mini-game.
 - `src/pages/` — Home, Work, CaseStudy, About, Contact, NotFound.
-- `public/assets/` — case screenshots.
+- `public/assets/` — case screenshots (WebP); `public/assets/thumbs/` — 800px copies for the small device mockups. Add new images with `python3 scripts/optimize-images.py <file.png> [--thumb]`.
 
 Routing is hash-based (`#/en/work/mypet`, `#/pt/trabalhos/mypet`), so the `dist/` folder can be deployed to any static host (GitHub Pages included) without rewrites. Theme and language preferences are kept in `localStorage`.
