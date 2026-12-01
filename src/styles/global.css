@@ -180,13 +180,61 @@ p {
   cursor: pointer;
 }
 .btn--primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   border: 0;
   background: var(--btn-bg);
   color: var(--btn-fg);
 }
 .btn--primary:hover {
   color: var(--btn-fg);
-  opacity: 0.88;
+}
+/*
+ * Liquid hover: two big rounded squares sit under the button and spin; on
+ * hover they rise and fill it, their rotating corners reading as a sloshing
+ * surface. On leave they drain back down.
+ */
+.btn--primary::before,
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(100% + 2px);
+  width: max(260%, 240px);
+  aspect-ratio: 1;
+  border-radius: 42%;
+  background: var(--btn-liquid);
+  pointer-events: none;
+  transition: top 0.7s cubic-bezier(0.3, 0.6, 0.3, 1);
+  animation: liquidSpin 5s linear infinite paused;
+}
+.btn--primary::after {
+  border-radius: 38%;
+  opacity: 0.45;
+  animation-duration: 7s;
+  animation-direction: reverse;
+  transition-delay: 0.06s;
+}
+.btn--primary:hover::before,
+.btn--primary:hover::after,
+.btn--primary:focus-visible::before,
+.btn--primary:focus-visible::after {
+  top: -8px;
+  animation-play-state: running;
+}
+.btn--primary:hover::after,
+.btn--primary:focus-visible::after {
+  top: -14px;
+}
+@keyframes liquidSpin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
 }
 .btn--secondary {
   border: var(--btn2-border);

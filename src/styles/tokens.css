@@ -27,6 +27,7 @@
 
   --btn-bg: #6750a4;
   --btn-fg: #ffffff;
+  --btn-liquid: #4f378b; /* hover fill of primary buttons */
   --btn2-border: 1px solid #79747e;
   --btn2-fg: #6750a4;
 
@@ -135,6 +136,7 @@
 
   --btn-bg: #d0bcff;
   --btn-fg: #381e72;
+  --btn-liquid: #e8ddff;
   --btn2-border: 1px solid #938f99;
   --btn2-fg: #d0bcff;
 
