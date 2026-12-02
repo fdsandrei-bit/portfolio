@@ -108,7 +108,7 @@
     tauntLines: ['Vem pegar!', 'Hehe!', 'Quase!'],
     closeAria: 'Fechar o jogo', muteOn: 'Ligar o som', muteOff: 'Desligar o som',
     stageAria: 'Área do jogo. Mova a jarra com o ponteiro ou com as setas e segure o clique ou a barra de espaço para servir.',
-    takeAria: (p) => `Seu café para viagem, ${p}% cheio. Abrir o jogo`,
+    takeAria: 'Seu café para viagem. Abrir o jogo',
     takeDismiss: 'Dispensar o café para viagem',
     minReached: 'Mínimo atingido. Você já pode dizer que está satisfeito.',
     summary: (f, s, l) => `Café: ${f}% · Derramado: ${s}% · Humor: ${l}`,
@@ -134,7 +134,7 @@
       tauntLines: ['Catch me!', 'Hehe!', 'Almost!'],
       closeAria: 'Close the game', muteOn: 'Turn sound on', muteOff: 'Turn sound off',
       stageAria: 'Game area. Move the pot with the pointer or the arrow keys, and hold the click or the space bar to pour.',
-      takeAria: (p) => `Your coffee to go, ${p}% full. Open the game`,
+      takeAria: 'Your coffee to go. Open the game',
       takeDismiss: 'Dismiss the coffee to go',
       minReached: 'Minimum reached. You can now say you are satisfied.',
       summary: (f, s, l) => `Coffee: ${f}% · Spilled: ${s}% · Mood: ${l}`,
@@ -1315,13 +1315,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-height: 56px; background: var(--badge-bg); color: var(--badge-text); border: 0; border-radius: 16px; font-size: 14px; font-weight: 500; letter-spacing: .01em;
   box-shadow: 0 1px 3px rgb(0 0 0 / .3), 0 4px 8px 3px rgb(0 0 0 / .15); transition: transform .2s, box-shadow .2s; }
 .fab:hover { transform: translateY(-2px); box-shadow: 0 2px 3px rgb(0 0 0 / .3), 0 6px 10px 4px rgb(0 0 0 / .15); }
-.fab-start { right: calc(20px + env(safe-area-inset-right, 0px)); padding: 6px 20px 6px 8px; max-width: calc(100vw - 40px); text-align: left; line-height: 1.25; }
+.fab-start { right: calc(20px + env(safe-area-inset-right, 0px)); padding: 6px 20px; max-width: calc(100vw - 40px); text-align: left; line-height: 1.25; }
 .fab-start .txt strong { font-weight: 600; margin-left: .3em; }
-.fab canvas { width: 40px; height: 40px; flex: none; }
-.fab-start .ico { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
-@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06, 1.03); } }
 .take { position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: ${CONFIG.zIndex - 1}; animation: popin .5s cubic-bezier(.34,1.56,.64,1) both; }
-.take .fab { position: static; padding: 6px 18px 6px 8px; font-weight: 600; font-size: 14px; }
+.take .fab { position: static; width: 64px; height: 64px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
+.take .cup { width: 54px; height: 54px; margin-top: 6px; overflow: visible; }
+.take .steam path { stroke: var(--accent); opacity: 0; animation: steam 2.8s ease-in-out infinite; }
+.take .steam path:nth-child(2) { animation-delay: 1.3s; }
+@keyframes steam { 0% { transform: translateY(14px); opacity: 0; } 40% { opacity: .85; } 100% { transform: translateY(-16px); opacity: 0; } }
 .take .x { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
   background: var(--surface); color: var(--text); border: 1px solid var(--line); font-size: 15px; line-height: 1; padding: 0; }
 .take .x:hover { background: var(--hover); }
@@ -1407,7 +1408,8 @@ canvas.bg { transition: filter .5s ease; }
 
 @media (max-width: 560px) { .fab-start { font-size: 13px; padding-right: 16px; } .spill .label { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .fab-start .ico, .bar.hot i { animation: none; }
+  .bar.hot i, .take .steam path { animation: none; }
+  .take .steam path { opacity: .6; }
   .modal, .satisfied, .bubble, .take, .toast, .overlay { animation-duration: .01s; }
 }
 `;
@@ -1435,8 +1437,8 @@ canvas.bg { transition: filter .5s ease; }
       if (this._init) return; this._init = true;
       const opt = this.options();
       this.root.innerHTML = `<style>${CSS}</style>
-<button class="fab fab-start" type="button" aria-label="${T.fabAria}"><canvas class="ico" width="92" height="92" aria-hidden="true"></canvas><span class="txt"><span class="t-fab">${T.fab}</span><strong class="t-fabstrong">${T.fabStrong}</strong></span></button>
-<div class="take" hidden><button class="fab take-open" type="button"><canvas width="92" height="92" aria-hidden="true"></canvas><span class="pct">0%</span></button><button class="x" type="button" aria-label="${T.takeDismiss}">×</button></div>
+<button class="fab fab-start" type="button" aria-label="${T.fabAria}"><span class="txt"><span class="t-fab">${T.fab}</span><strong class="t-fabstrong">${T.fabStrong}</strong></span></button>
+<div class="take" hidden><button class="fab take-open" type="button"><svg class="cup" viewBox="110 -70 292 520" aria-hidden="true"><g class="steam" fill="none" stroke-width="12" stroke-linecap="round"><path d="M222 40 q-22 -30 0 -62 q22 -30 0 -60"/><path d="M290 40 q-22 -30 0 -62 q22 -30 0 -60"/></g><path d="M151 132 Q256 111 361 132 L337 409 Q334 434 309 440 L203 440 Q178 434 175 409 Z" fill="#FDFAF1" stroke="#14261A" stroke-width="10" stroke-linejoin="round"/><path d="M166 302 Q256 322 346 302 L329 421 Q326 438 307 442 L205 442 Q186 438 183 421 Z" fill="#EBCFAE" stroke="#14261A" stroke-width="10" stroke-linejoin="round"/><path d="M170 312 Q256 331 342 312 L339 331 Q256 350 173 331 Z" fill="#E8DDB5"/><path d="M145 132 Q151 91 184 84 Q256 67 328 84 Q361 91 367 132 L354 157 Q256 174 158 157 Z" fill="#CDDAAF" stroke="#14261A" stroke-width="10" stroke-linejoin="round"/><ellipse cx="256" cy="100" rx="43" ry="11" fill="#14261A"/><path d="M190 94 Q256 79 322 94" fill="none" stroke="#E8DDB5" stroke-width="9" stroke-linecap="round"/></svg></button><button class="x" type="button" aria-label="${T.takeDismiss}">×</button></div>
 <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="fm-title" hidden>
   <div class="stage" tabindex="0" role="application" aria-label="${T.stageAria}">
     <canvas class="bg" aria-hidden="true"></canvas><div class="veil"></div><canvas class="fg" aria-hidden="true"></canvas>
@@ -1475,7 +1477,7 @@ canvas.bg { transition: filter .5s ease; }
 </div>`;
       const $ = (s) => this.root.querySelector(s);
       this.el = {
-        fab: $('.fab-start'), fabCv: $('.fab-start canvas'), take: $('.take'), takeOpen: $('.take-open'), takeCv: $('.take-open canvas'), takePct: $('.take .pct'), takeX: $('.take .x'),
+        fab: $('.fab-start'), take: $('.take'), takeOpen: $('.take-open'), takeX: $('.take .x'),
         overlay: $('.overlay'), stage: $('.stage'), bg: $('canvas.bg'), fg: $('canvas.fg'), hud: $('.hud'), bar: $('.bar'), barFill: $('.bar i'), pi: $('.spill .pi'),
         fillChip: $('.fillchip'), lvls: this.root.querySelectorAll('.lvl'), badges: this.root.querySelectorAll('.badge'), mute: $('.mute'), close: $('.closebtn'),
         satisfied: $('.satisfied'), bubble: $('.bubble'), toastSlot: $('.toastslot'), intro: $('.modal.intro'), end: $('.modal.end'), start: $('.start'),
@@ -1520,7 +1522,7 @@ canvas.bg { transition: filter .5s ease; }
       E.stage.setAttribute('aria-label', T.stageAria);
       E.close.setAttribute('aria-label', T.closeAria);
       E.mute.setAttribute('aria-label', E.mute.getAttribute('aria-pressed') === 'true' ? T.muteOff : T.muteOn);
-      if (!E.take.hidden) E.takeOpen.setAttribute('aria-label', T.takeAria(parseInt(E.takePct.textContent, 10) || 0));
+      E.takeOpen.setAttribute('aria-label', T.takeAria);
       const L = this.game && this.game.L;
       const st = this.open && L && CONFIG.stages[L.stageIndex] ? CONFIG.stages[L.stageIndex] : CONFIG.stages[0];
       if (L && this.open) L.name = st.name;
@@ -1702,8 +1704,8 @@ canvas.bg { transition: filter .5s ease; }
       this.closeGame(); this.showTake(fill); this.el.takeOpen.focus();
     }
     showTake(fill) {
-      const E = this.el; E.take.hidden = false; E.fab.hidden = true; E.takePct.textContent = fill + '%';
-      E.takeOpen.setAttribute('aria-label', T.takeAria(fill)); this.drawFabs();
+      const E = this.el; E.take.hidden = false; E.fab.hidden = true;
+      E.takeOpen.setAttribute('aria-label', T.takeAria);
     }
 
     /* ---------- HUD ---------- */
@@ -1782,17 +1784,9 @@ canvas.bg { transition: filter .5s ease; }
       this.last = 0; this.raf = requestAnimationFrame(tick);
     }
 
-    /* ---------- Botões flutuantes com o copinho ---------- */
-    drawFabs() {
-      if (!this.ready) return;
-      const draw = (cv, fill, wink) => { const x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); this.game.rs = this.game.rs || 1; this.game.drawMini(x, cv.width, fill, wink); };
-      draw(this.el.fabCv, 0, this._wink);
-      if (this.session.take) draw(this.el.takeCv, this.session.take.fill, false);
-    }
-    scheduleWink() {
-      if (this.mq.matches) return;
-      setTimeout(() => { this._wink = true; this.drawFabs(); setTimeout(() => { this._wink = false; this.drawFabs(); this.scheduleWink(); }, 380); }, rand(4000, 9000));
-    }
+    /* ---------- Botões flutuantes: sem personagem (FAB só com texto, copo para viagem em SVG) ---------- */
+    drawFabs() {}
+    scheduleWink() {}
 
     /* ---------- Persistência ---------- */
     readSession() { try { return JSON.parse(sessionStorage.getItem(CONFIG.storage.sessionKey)) || {}; } catch (e) { return {}; } }
