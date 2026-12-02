@@ -32,7 +32,7 @@ const en = {
   hero: {
     name: 'Andrei Levandoski',
     role: 'Senior Product Designer / UX Lead',
-    h1: 'I turn fragmented digital ecosystems into scalable platforms.',
+    h1: 'Turning complexity into scalable solutions.',
     sub: 'Scalable platforms and design systems for global B2B and enterprise teams, now with AI in the workflow.',
     cta: 'See selected work',
   },
@@ -142,7 +142,7 @@ const pt: Strings = {
   hero: {
     name: 'Andrei Levandoski',
     role: 'Senior Product Designer / UX Lead',
-    h1: 'Transformo ecossistemas digitais fragmentados em plataformas escaláveis.',
+    h1: 'Transformando complexidade em soluções escaláveis.',
     sub: 'Plataformas escaláveis e design systems para times globais B2B e enterprise, agora com IA no fluxo de trabalho.',
     cta: 'Ver trabalhos selecionados',
   },
