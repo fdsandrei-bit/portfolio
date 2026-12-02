@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { IMG_AR } from '../content/cases';
 import { useApp } from '../lib/app-context';
 import { Icon } from './Icon';
@@ -38,7 +39,9 @@ export function Lightbox({ images, index, onIndex, onClose }: Props) {
     return () => document.removeEventListener('keydown', onKey);
   });
 
-  return (
+  // Rendered into <body> so it sits above the sticky header, the coffee widget
+  // and any stacking context the page content creates.
+  return createPortal(
     <div
       className="lightbox"
       role="dialog"
@@ -82,6 +85,7 @@ export function Lightbox({ images, index, onIndex, onClose }: Props) {
           </button>
         </figcaption>
       </figure>
-    </div>
+    </div>,
+    document.body,
   );
 }

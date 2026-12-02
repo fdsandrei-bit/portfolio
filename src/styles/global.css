@@ -1652,7 +1652,7 @@ p {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 85;
+  z-index: 1000; /* above the header (20) and the coffee widget (80–90) */
   background: var(--scrim);
   display: grid;
   place-items: center;
@@ -1838,4 +1838,17 @@ p {
   background: color-mix(in srgb, var(--hero-box-bg) 78%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+}
+
+/* Lightbox on phones: caption on its own line above the controls. */
+@media (max-width: 559px) {
+  .lightbox figcaption {
+    flex-wrap: wrap;
+  }
+  .lightbox__caption {
+    flex-basis: 100%;
+  }
+  .lightbox__pager {
+    margin-left: 0;
+  }
 }
