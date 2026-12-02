@@ -71,6 +71,9 @@ export function AppProvider({ route, children }: { route: Route; children: React
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    // The site has its own EN/PT copy; keep browsers from auto-translating it.
+    document.documentElement.setAttribute('translate', 'no');
+    document.documentElement.classList.add('notranslate');
   }, [lang]);
 
   const value = useMemo<AppState>(
