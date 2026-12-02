@@ -56,7 +56,7 @@ export function HeroCarousel({ cases }: { cases: CaseCardData[] }) {
             aria-label={`${c.name} — ${c.client}`}
             className="carousel__item zoom-on-hover"
             style={{
-              transform: leaving ? 'translateX(-24px) scale(0.82)' : `translateX(calc(${p} * (100% + 16px))) scale(1)`,
+              transform: leaving ? 'translateX(-24px) scale(0.82)' : `translateX(calc(${p} * 100%)) scale(1)`,
               opacity: leaving ? 0 : 1,
               transition: p === n - 1 && settled ? 'none' : 'transform .7s cubic-bezier(.2,0,0,1), opacity .5s ease',
               zIndex: leaving ? 0 : n - p,
