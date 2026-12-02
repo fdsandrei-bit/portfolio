@@ -15,7 +15,8 @@
  * and keep items above the layer (`position: relative; z-index: 1`).
  * Colours come from --liquid-on and --liquid-hover set on the container.
  * Pass `from` (an element outside the container, e.g. the button that opened
- * a menu) to have the active blob drip out of it when the layer mounts.
+ * a menu) to have the active blob drip out of it when the layer mounts, and
+ * `hover={false}` to keep only the active blob (no hover liquid).
  */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 
@@ -46,7 +47,7 @@ const collapse = (b: Box): Box => {
   return { l: cx, r: cx, t: cy, b: cy };
 };
 
-export function Liquid({ activeIndex, from }: { activeIndex: number; from?: RefObject<HTMLElement | null> }) {
+export function Liquid({ activeIndex, from, hover: hoverEnabled = true }: { activeIndex: number; from?: RefObject<HTMLElement | null>; hover?: boolean }) {
   const filterId = `goo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const layerRef = useRef<HTMLDivElement>(null);
   const containerOf = () => layerRef.current?.parentElement ?? null;
@@ -87,10 +88,10 @@ export function Liquid({ activeIndex, from }: { activeIndex: number; from?: RefO
     return () => ro.disconnect();
   }, [measure]);
 
-  // Track the hovered / keyboard-focused item.
+  // Track the hovered / keyboard-focused item (skipped with hover={false}).
   useEffect(() => {
     const c = containerOf();
-    if (!c) return;
+    if (!c || !hoverEnabled) return;
     const indexOf = (target: EventTarget | null) => {
       const el = (target as HTMLElement | null)?.closest?.('[data-liquid-item]');
       return el ? [...c.querySelectorAll('[data-liquid-item]')].indexOf(el) : -1;
@@ -116,7 +117,7 @@ export function Liquid({ activeIndex, from }: { activeIndex: number; from?: RefO
       c.removeEventListener('focusin', focusIn);
       c.removeEventListener('focusout', focusOut);
     };
-  }, []);
+  }, [hoverEnabled]);
 
   // Thin the liquid briefly while the selection travels.
   const lastActive = useRef(activeIndex);

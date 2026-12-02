@@ -49,8 +49,8 @@ export function Header() {
               <LampCord />
             </>
           ) : (
-            <div className="site-header__compact">
-              <Liquid activeIndex={menu ? 2 : route.page === 'home' ? 0 : -1} />
+            <div className={`site-header__compact${menu ? ' is-open' : ''}`}>
+              <Liquid activeIndex={menu ? 2 : route.page === 'home' ? 0 : -1} hover={false} />
               <a
                 className="site-header__home"
                 href={href(lang, 'home')}
@@ -77,7 +77,7 @@ export function Header() {
         {!wide && menu && (
           <div id="mobile-menu" className="mobile-menu">
             <nav aria-label={t.navLabel} className="mobile-menu__nav">
-              <Liquid activeIndex={NAV.indexOf(current)} from={menuBtn} />
+              <Liquid activeIndex={NAV.indexOf(current)} from={menuBtn} hover={false} />
               <ul className="list-reset">{items}</ul>
             </nav>
             <div className="mobile-menu__prefs">
