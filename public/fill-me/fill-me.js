@@ -1312,14 +1312,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Botões flutuantes (estilo do portfólio: FAB estendido M3, canto inferior direito) ---------- */
 .fab { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: ${CONFIG.zIndex - 1}; display: inline-flex; align-items: center; gap: 10px;
-  min-height: 56px; background: var(--badge-bg); color: var(--badge-text); border: 0; border-radius: 16px; font-size: 14px; font-weight: 500; letter-spacing: .01em;
+  min-height: 56px; background: var(--badge-bg); color: var(--badge-text); border: 0; border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: .01em;
   box-shadow: 0 1px 3px rgb(0 0 0 / .3), 0 4px 8px 3px rgb(0 0 0 / .15); transition: transform .2s, box-shadow .2s; }
 .fab:hover { transform: translateY(-2px); box-shadow: 0 2px 3px rgb(0 0 0 / .3), 0 6px 10px 4px rgb(0 0 0 / .15); }
-.fab-start { right: calc(20px + env(safe-area-inset-right, 0px)); padding: 6px 20px; max-width: calc(100vw - 40px); text-align: left; line-height: 1.25; }
+.fab-start { right: calc(20px + env(safe-area-inset-right, 0px)); padding: 6px 24px; max-width: calc(100vw - 40px); text-align: left; line-height: 1.25; }
 .fab-start .txt strong { font-weight: 600; margin-left: .3em; }
 .take { position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: ${CONFIG.zIndex - 1}; animation: popin .5s cubic-bezier(.34,1.56,.64,1) both; }
 .take .fab { position: static; width: 64px; height: 64px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
-.take .cup { width: 54px; height: 54px; margin-top: 6px; overflow: visible; }
+.take .cup { width: 46px; height: 46px; margin-top: 4px; overflow: visible; }
 .take .steam path { stroke: var(--accent); opacity: 0; animation: steam 2.8s ease-in-out infinite; }
 .take .steam path:nth-child(2) { animation-delay: 1.3s; }
 @keyframes steam { 0% { transform: translateY(14px); opacity: 0; } 40% { opacity: .85; } 100% { transform: translateY(-16px); opacity: 0; } }
