@@ -592,6 +592,18 @@ p {
     transform: translateX(-50%) scale(1.14);
   }
 }
+/* Hero carousel: the stage height follows the hero box, so keep the device
+   centred vertically (cards keep it pinned near the top, peeking out). */
+.carousel__stage .device {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carousel__item.zoom-on-hover:hover .carousel__stage .device {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
 
 /* ---------- Case card ---------- */
 .card-grid {
