@@ -1,58 +1,61 @@
 /*
- * Design tokens — Material 3 flavour, light + dark.
+ * Design tokens — Material 3 structure, forest palette, light + dark.
  * Every component reads from these variables; change the look here.
  */
 :root {
   color-scheme: light;
 
-  /* Color */
-  --bg: #fef7ff;
-  --surface: #ffffff;
-  --ink: #1d1b20;
-  --muted: #49454f;
-  --line: #cac4d0;
-  --line-strong: #79747e;
-  --ph: #e6e0e9;
-  --ph-fill: #ece6f0;
-  --accent: #6750a4;
-  --focus: #6750a4;
+  /* Color — "tropical forest" palette: cream paper, forest green, lime and sage */
+  --bg: #f8f3e6;
+  --surface: #fdfaf1;
+  --ink: #14261a;
+  --muted: #5b6350;
+  --line: #ddd7c8;
+  --line-strong: #8a8c78;
+  --ph: #e7e3d2;
+  --ph-fill: #eeeadb;
+  --accent: #3e5f2a;
+  --focus: #3e5f2a;
+  --scrim: rgba(14, 24, 15, 0.8);
 
-  --card-bg: #f7f2fa;
-  --card-hover-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
-  --hero-box-bg: #f3edf7;
-  --float-bg: rgba(254, 247, 255, 0.92);
-  --dialog-bg: #ece6f0;
-  --footer-bg: #f3edf7;
-  --exp-bg: #f3edf7;
+  --card-bg: #f1f0df;
+  --card-hover-shadow: 0 1px 2px rgba(20, 38, 26, 0.18), 0 4px 12px 2px rgba(20, 38, 26, 0.1);
+  --hero-box-bg: #f1eddc;
+  --float-bg: rgba(248, 243, 230, 0.94);
+  --dialog-bg: #f1eedf;
+  --footer-bg: #efebdb;
+  --exp-bg: #efebdb;
 
-  --btn-bg: #6750a4;
-  --btn-fg: #ffffff;
-  --btn2-border: 1px solid #79747e;
-  --btn2-fg: #6750a4;
+  --btn-bg: #1e3624;
+  --btn-fg: #f8f3e6;
+  --btn2-border: 1px solid #1e3624;
+  --btn2-fg: #1e3624;
 
-  --tag-border: 1px solid #cac4d0;
-  --tag-fg: #49454f;
-  --badge-bg: #eaddff;
-  --badge-fg: #21005d;
+  --tag-border: 1px solid #d3cebf;
+  --tag-fg: #5b6350;
+  --badge-bg: #e2e7c3;
+  --badge-fg: #2e4420;
 
-  --chip-border: 1px solid #79747e;
-  --chip-on-border: 1px solid #e8def8;
-  --chip-on-bg: #e8def8;
-  --chip-on-fg: #1d192b;
+  --chip-border: 1px solid #8a8c78;
+  --chip-on-border: 1px solid #1e3624;
+  --chip-on-bg: #1e3624;
+  --chip-on-fg: #f8f3e6;
 
-  --nav-fg: #49454f;
-  --nav-on-bg: #e8def8;
-  --nav-on-fg: #1d192b;
+  --nav-fg: #2c3a2c;
+  --nav-on-bg: #1e3624;
+  --nav-on-fg: #f8f3e6;
+  --nav-hover-bg: #e2e4cc;
+  --nav-hover-fg: #14261a;
 
-  --rule: 1px solid #cac4d0;
+  --rule: 1px solid #d3cebf;
 
-  /* Thumbnail tones, one per case (cycled) */
-  --tone-0: oklch(0.9 0.05 300);
-  --tone-1: oklch(0.9 0.05 350);
-  --tone-2: oklch(0.9 0.05 60);
-  --tone-3: oklch(0.9 0.05 140);
-  --tone-4: oklch(0.9 0.05 230);
-  --tone-5: oklch(0.9 0.05 270);
+  /* Thumbnail tones, one per case (cycled): lime, sage, sand, moss, clay, mint */
+  --tone-0: #d8d58a;
+  --tone-1: #cddaaf;
+  --tone-2: #e8ddb5;
+  --tone-3: #bcd1a1;
+  --tone-4: #ebcfae;
+  --tone-5: #c9ddc6;
 
   /* Type */
   --font: 'Roboto Flex', 'Roboto', system-ui, sans-serif;
@@ -114,50 +117,53 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #141218;
-  --surface: #1d1b20;
-  --ink: #e6e0e9;
-  --muted: #cac4d0;
-  --line: #49454f;
-  --line-strong: #938f99;
-  --ph: #36343b;
-  --ph-fill: #2b2930;
-  --accent: #d0bcff;
-  --focus: #d0bcff;
+  --bg: #10170f;
+  --surface: #172117;
+  --ink: #e9ead9;
+  --muted: #b3b9a3;
+  --line: #2f3a2d;
+  --line-strong: #7e8a75;
+  --ph: #263224;
+  --ph-fill: #1e291d;
+  --accent: #c9d88e;
+  --focus: #c9d88e;
+  --scrim: rgba(4, 8, 4, 0.82);
 
-  --card-bg: #1d1b20;
+  --card-bg: #172117;
   --card-hover-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
-  --hero-box-bg: #211f26;
-  --float-bg: rgba(20, 18, 24, 0.92);
-  --dialog-bg: #2b2930;
-  --footer-bg: #1d1b20;
-  --exp-bg: #211f26;
+  --hero-box-bg: #18221a;
+  --float-bg: rgba(16, 23, 15, 0.94);
+  --dialog-bg: #1e2a1d;
+  --footer-bg: #151f15;
+  --exp-bg: #18221a;
 
-  --btn-bg: #d0bcff;
-  --btn-fg: #381e72;
-  --btn2-border: 1px solid #938f99;
-  --btn2-fg: #d0bcff;
+  --btn-bg: #c9d88e;
+  --btn-fg: #14261a;
+  --btn2-border: 1px solid #9dae86;
+  --btn2-fg: #d4e3a0;
 
-  --tag-border: 1px solid #49454f;
-  --tag-fg: #cac4d0;
-  --badge-bg: #4f378b;
-  --badge-fg: #eaddff;
+  --tag-border: 1px solid #34402f;
+  --tag-fg: #c0c6b0;
+  --badge-bg: #34472a;
+  --badge-fg: #dde8b8;
 
-  --chip-border: 1px solid #938f99;
-  --chip-on-border: 1px solid #4a4458;
-  --chip-on-bg: #4a4458;
-  --chip-on-fg: #e8def8;
+  --chip-border: 1px solid #7e8a75;
+  --chip-on-border: 1px solid #c9d88e;
+  --chip-on-bg: #c9d88e;
+  --chip-on-fg: #14261a;
 
-  --nav-fg: #cac4d0;
-  --nav-on-bg: #4a4458;
-  --nav-on-fg: #e8def8;
+  --nav-fg: #c8cdb9;
+  --nav-on-bg: #c9d88e;
+  --nav-on-fg: #14261a;
+  --nav-hover-bg: #2b3a26;
+  --nav-hover-fg: #e9ead9;
 
-  --rule: 1px solid #49454f;
+  --rule: 1px solid #34402f;
 
-  --tone-0: oklch(0.36 0.06 300);
-  --tone-1: oklch(0.36 0.06 350);
-  --tone-2: oklch(0.36 0.06 60);
-  --tone-3: oklch(0.36 0.06 140);
-  --tone-4: oklch(0.36 0.06 230);
-  --tone-5: oklch(0.36 0.06 270);
+  --tone-0: #4a4a26;
+  --tone-1: #34452c;
+  --tone-2: #4a4330;
+  --tone-3: #2e4428;
+  --tone-4: #4d3a2a;
+  --tone-5: #2d4239;
 }
