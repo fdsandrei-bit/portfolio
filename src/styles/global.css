@@ -1805,3 +1805,33 @@ p {
 .case-nav a:last-child .case-nav__dir {
   align-self: flex-end;
 }
+
+/* ---------- Home hero backdrop (components/HeroBackdrop.tsx) ---------- */
+.hero-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh; /* replaced by the measured hero height */
+  z-index: 0;
+  pointer-events: none;
+  background: center bottom / cover no-repeat; /* image set in HeroBackdrop.tsx */
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+:root[data-theme='dark'] .hero-backdrop {
+  /* Night version of the same scene. */
+  filter: brightness(0.32) saturate(0.85);
+}
+/* Content and footer stay above the fixed backdrop. */
+.page,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+/* Over the illustration the hero text box turns translucent. */
+.hero-backdrop ~ .main .hero__box {
+  background: color-mix(in srgb, var(--hero-box-bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { CoffeeGame } from './components/CoffeeGame';
 import { Footer } from './components/Footer';
+import { HeroBackdrop } from './components/HeroBackdrop';
 import { Header } from './components/Header';
 import { CASES } from './content/cases';
 import { STRINGS } from './content/strings';
@@ -63,6 +64,7 @@ export function App() {
         <a href="#main" className="skip-link" onClick={skipToMain}>
           {STRINGS[route.lang].skip}
         </a>
+        {route.page === 'home' && <HeroBackdrop />}
         <Header />
         <main id="main" tabIndex={-1} ref={mainRef} className="main">
           {/* Keyed so each navigation remounts and replays the entrance. */}
