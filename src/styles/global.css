@@ -724,7 +724,7 @@ p {
   overflow: hidden;
   margin-right: calc(-1 * var(--gutter));
   background: var(--card-bg);
-  border-radius: var(--r-xl) 0 0 var(--r-xl);
+  border-radius: var(--r-xl);
 }
 .carousel__item {
   position: absolute;
