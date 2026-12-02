@@ -20,7 +20,13 @@ export function Home() {
     <div className="container">
       <section aria-labelledby="hero-title" className="hero">
         <div className="hero__box">
-          <p className="label">{t.hero.eyebrow}</p>
+          <div className="profile">
+            <img className="profile__avatar" src="assets/avatar-v2.avif" alt="" width="48" height="48" />
+            <p className="profile__text">
+              <span className="profile__name">{t.hero.name}</span>
+              <span className="profile__role">{t.hero.role}</span>
+            </p>
+          </div>
           <h1 id="hero-title" className="hero__title">
             {t.hero.h1}
           </h1>

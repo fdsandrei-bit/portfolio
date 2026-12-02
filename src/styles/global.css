@@ -1852,3 +1852,33 @@ p {
     margin-left: 0;
   }
 }
+
+/* Hero profile: social-style avatar next to the name and role. */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile__avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--hero-box-bg), 0 0 0 3px var(--line);
+}
+.profile__text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  min-width: 0;
+}
+.profile__name {
+  font-weight: var(--w-med);
+  color: var(--ink);
+}
+.profile__role {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}

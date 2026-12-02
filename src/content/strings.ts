@@ -30,7 +30,8 @@ const en = {
   liLabel: 'LinkedIn of Andrei Levandoski (opens in new tab)',
   newTab: '(opens in new tab)',
   hero: {
-    eyebrow: 'Andrei Levandoski — Senior Product Designer / UX Lead',
+    name: 'Andrei Levandoski',
+    role: 'Senior Product Designer / UX Lead',
     h1: 'I turn fragmented digital ecosystems into scalable platforms.',
     sub: 'Scalable platforms and design systems for global B2B and enterprise teams, now with AI in the workflow.',
     cta: 'See selected work',
@@ -139,7 +140,8 @@ const pt: Strings = {
   liLabel: 'LinkedIn de Andrei Levandoski (abre em nova aba)',
   newTab: '(abre em nova aba)',
   hero: {
-    eyebrow: 'Andrei Levandoski — Senior Product Designer / UX Lead',
+    name: 'Andrei Levandoski',
+    role: 'Senior Product Designer / UX Lead',
     h1: 'Transformo ecossistemas digitais fragmentados em plataformas escaláveis.',
     sub: 'Plataformas escaláveis e design systems para times globais B2B e enterprise, agora com IA no fluxo de trabalho.',
     cta: 'Ver trabalhos selecionados',
