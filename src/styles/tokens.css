@@ -59,9 +59,11 @@
 
   /* Type */
   --font: 'Roboto Flex', 'Roboto', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', var(--font); /* headings */
   --font-label: var(--font);
   --label-track: 0.01em;
   --display-weight: 400;
+  --heading-weight: 600; /* titles in --font-display */
   --display-track: -0.01em;
   --w-med: 500;
   --body-track: 0.031em;
