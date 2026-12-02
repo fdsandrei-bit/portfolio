@@ -93,6 +93,7 @@
    * ===================================================================== */
   const TEXTS = {
     pt: {
+      coverAria: 'Jogar Fill me, if you can',
     fab: 'Quer um café?', fabStrong: 'Pegue um aqui.',
     fabAria: 'Quer um café? Abrir o mini jogo Fill me, if you can',
     hook: 'Achou que seria fácil assim?',
@@ -119,6 +120,7 @@
       stageAnnounce: [null, 'Ele está acordando...', 'Agora ele está alerta!', 'Foco ninja!', 'Modo turbo!'],
     },
     en: {
+      coverAria: 'Play Fill me, if you can',
       fab: 'Want some coffee?', fabStrong: 'Grab one here.',
       fabAria: 'Want some coffee? Open the mini game Fill me, if you can',
       hook: 'Thought it would be that easy?',
@@ -1360,7 +1362,13 @@ canvas.bg { transition: filter .5s ease; }
 .icon-btn:hover { background: var(--hover); }
 .icon-btn svg { width: 55%; height: 55%; }
 .spacer { flex: 1; }
-.corner { position: absolute; top: .7em; right: .9em; }
+.corner { position: absolute; top: .7em; right: .9em; z-index: 6; }
+/* ---------- Capa ---------- */
+.cover { position: absolute; inset: 0; z-index: 5; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--bg-page); cursor: pointer; overflow: hidden; transition: opacity .35s ease; }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.2,0,0,1); }
+.cover:hover img { transform: scale(1.015); }
+.cover:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.cover.out { opacity: 0; pointer-events: none; }
 
 /* ---------- Botões (estilo do portfólio) ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 100px; padding: .5em 1.5em; font-weight: 500; letter-spacing: .007em;
@@ -1408,6 +1416,8 @@ canvas.bg { transition: filter .5s ease; }
 
 @media (max-width: 560px) { .fab-start { font-size: 13px; padding-right: 16px; } .spill .label { display: none; } }
 @media (prefers-reduced-motion: reduce) {
+  .cover, .cover img { transition: none; }
+  .cover:hover img { transform: none; }
   .bar.hot i, .take .steam path { animation: none; }
   .take .steam path { opacity: .6; }
   .modal, .satisfied, .bubble, .take, .toast, .overlay { animation-duration: .01s; }
@@ -1455,6 +1465,7 @@ canvas.bg { transition: filter .5s ease; }
     <button class="btn primary satisfied" type="button" hidden>${T.satisfied}</button>
     <div class="bubble" hidden aria-hidden="true"></div>
     <div class="toastslot"></div>
+    <button class="cover" type="button" hidden aria-label="${T.coverAria}"><img alt="" draggable="false"></button>
   </div>
   <div class="mlayer">
     <section class="modal intro" hidden>
@@ -1477,13 +1488,14 @@ canvas.bg { transition: filter .5s ease; }
 </div>`;
       const $ = (s) => this.root.querySelector(s);
       this.el = {
-        fab: $('.fab-start'), take: $('.take'), takeOpen: $('.take-open'), takeX: $('.take .x'),
+        fab: $('.fab-start'), cover: $('.cover'), take: $('.take'), takeOpen: $('.take-open'), takeX: $('.take .x'),
         overlay: $('.overlay'), stage: $('.stage'), bg: $('canvas.bg'), fg: $('canvas.fg'), hud: $('.hud'), bar: $('.bar'), barFill: $('.bar i'), pi: $('.spill .pi'),
         fillChip: $('.fillchip'), lvls: this.root.querySelectorAll('.lvl'), badges: this.root.querySelectorAll('.badge'), mute: $('.mute'), close: $('.closebtn'),
         satisfied: $('.satisfied'), bubble: $('.bubble'), toastSlot: $('.toastslot'), intro: $('.modal.intro'), end: $('.modal.end'), start: $('.start'),
         introBest: $('.introbest'), endTitle: $('.end-title'), endSub: $('.endsub'), sFill: $('.s-fill'), sSpill: $('.s-spill'), sLvl: $('.s-lvl'),
         endBest: $('.endbest'), endRow: $('.endrow'), sr: $('.sr'),
       };
+      this.el.cover.querySelector('img').src = opt.assets + 'ui/cover.webp';
       this.bctx = this.el.bg.getContext('2d'); this.fctx = this.el.fg.getContext('2d');
       this.game = new Game(this);
       this.game.reduced = this.mq.matches;
@@ -1521,6 +1533,7 @@ canvas.bg { transition: filter .5s ease; }
       E.takeX.setAttribute('aria-label', T.takeDismiss);
       E.stage.setAttribute('aria-label', T.stageAria);
       E.close.setAttribute('aria-label', T.closeAria);
+      E.cover.setAttribute('aria-label', T.coverAria);
       E.mute.setAttribute('aria-label', E.mute.getAttribute('aria-pressed') === 'true' ? T.muteOff : T.muteOn);
       E.takeOpen.setAttribute('aria-label', T.takeAria);
       const L = this.game && this.game.L;
@@ -1574,6 +1587,7 @@ canvas.bg { transition: filter .5s ease; }
       E.takeX.addEventListener('click', () => { this.session.take = null; this.writeSession(); E.take.hidden = true; E.fab.hidden = false; E.fab.focus(); });
       E.close.addEventListener('click', () => this.closeGame());
       E.start.addEventListener('click', () => this.startFromIntro());
+      E.cover.addEventListener('click', () => this.leaveCover());
       E.satisfied.addEventListener('click', () => { if (G.screen === 'playing') { E.satisfied.hidden = true; G.endRound('satisfied'); } });
       E.mute.addEventListener('click', () => this.setSound(!this.audio.enabled));
       // ponteiro (mouse e touch)
@@ -1634,9 +1648,10 @@ canvas.bg { transition: filter .5s ease; }
       this.updateLevelUi();
       const best = this.readBest();
       E.introBest.hidden = !best; if (best) E.introBest.textContent = T.bestLine(best.fill, best.spill);
-      E.intro.hidden = false; E.intro.classList.remove('out'); this.positionModals();
+      E.intro.hidden = true; E.intro.classList.remove('out');
+      E.cover.hidden = false; E.cover.classList.remove('out');
       document.documentElement.style.setProperty('overflow', 'hidden');
-      setTimeout(() => E.start.focus(), 50);
+      setTimeout(() => E.cover.focus(), 50);
       this.last = 0; this.loop();
     }
     closeGame() {
@@ -1647,6 +1662,15 @@ canvas.bg { transition: filter .5s ease; }
       document.documentElement.style.removeProperty('overflow');
       const back = this.session.take && !this.el.take.hidden ? this.el.takeOpen : this.el.fab;
       back.focus();
+    }
+    /* Capa: o primeiro clique leva à abertura com as instruções e o "Iniciar". */
+    leaveCover() {
+      const E = this.el;
+      if (E.cover.hidden || E.cover.classList.contains('out')) return;
+      this.audio.click();
+      E.cover.classList.add('out'); setTimeout(() => (E.cover.hidden = true), 350);
+      E.intro.hidden = false; E.intro.classList.remove('out'); this.positionModals();
+      setTimeout(() => E.start.focus(), 60);
     }
     startFromIntro() {
       const E = this.el, G = this.game;
