@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Ceramic sugar bowl</title>
+
+<path d="M117 246 Q256 210 395 246 L370 365 Q256 419 142 365Z" fill="#FDFAF1" stroke="#14261A" stroke-width="12"/>
+<path d="M117 246 Q256 190 395 246 Q256 286 117 246Z" fill="#CDDAAF" stroke="#14261A" stroke-width="10"/>
+<path d="M204 210 Q256 168 308 210" fill="none" stroke="#14261A" stroke-width="12" stroke-linecap="round"/>
+<path d="M170 330 Q256 360 342 330" fill="none" stroke="#E8DDB5" stroke-width="10" stroke-linecap="round"/>
+
+</svg>

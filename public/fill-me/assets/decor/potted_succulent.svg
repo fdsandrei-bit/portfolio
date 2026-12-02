@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Small potted succulent</title>
+
+<path d="M135 290 H377 L350 430 Q256 466 162 430Z" fill="#EBCFAE" stroke="#14261A" stroke-width="12" stroke-linejoin="round"/>
+<path d="M135 290 Q256 315 377 290" fill="none" stroke="#E8DDB5" stroke-width="12"/>
+<g fill="#3E5F2A" stroke="#14261A" stroke-width="8" stroke-linejoin="round">
+<path d="M256 300 C188 260 188 190 228 190 C260 190 270 250 256 300Z"/>
+<path d="M256 300 C292 224 365 218 363 260 C361 292 302 310 256 300Z"/>
+<path d="M256 300 C222 218 250 151 282 172 C312 193 286 266 256 300Z"/>
+<path d="M256 300 C170 303 145 248 179 229 C208 214 245 263 256 300Z"/>
+<path d="M256 300 C320 280 358 326 327 350 C300 371 263 331 256 300Z"/>
+</g>
+
+</svg>

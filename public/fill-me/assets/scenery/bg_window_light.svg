@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>bg_window light</title>
+<rect x="625" y="105" width="670" height="500" rx="18" fill="#14261A" opacity=".35"/><rect x="645" y="125" width="630" height="460" rx="8" fill="#D8D58A" stroke="#3E5F2A" stroke-width="22"/><rect x="670" y="150" width="580" height="410" fill="#D8D58A"/><circle cx="1100" cy="230" r="62" fill="#E8A33A" opacity=".32"/><path d="M670 465 L760 390 L830 450 L910 350 L1000 455 L1085 375 L1170 450 L1250 390 V560 H670Z" fill="#8A9B69" opacity=".5"/><circle cx="760" cy="350" r="52" fill="#3E5F2A" opacity=".28"/><circle cx="940" cy="330" r="66" fill="#3E5F2A" opacity=".28"/><circle cx="1155" cy="345" r="58" fill="#3E5F2A" opacity=".28"/><path d="M960 150 V560 M670 365 H1250" stroke="#3E5F2A" stroke-width="15" opacity=".8"/>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>UI coffee button</title>
+<path d="M155 130 H357 L337 390 Q334 416 307 416 H205 Q178 416 175 390Z" fill="#FDFAF1" stroke="#14261A" stroke-width="17" stroke-linejoin="round"/><path d="M170 260 H342 L333 377 Q330 397 306 397 H206 Q183 397 180 377Z" fill="#EBCFAE" stroke="#14261A" stroke-width="8"/><path d="M142 124 Q256 92 370 124 L363 169 Q256 194 149 169Z" fill="#CDDAAF" stroke="#14261A" stroke-width="14"/><path d="M178 144 Q256 125 334 144" fill="none" stroke="#E8DDB5" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+  <defs>
+    <clipPath id="inside">
+      <path d="M111 151 C91 221 86 303 105 365
+               C124 425 169 435 256 435
+               C343 435 388 425 407 365
+               C426 303 421 221 401 151
+               Q256 177 111 151 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#inside)">
+    <path d="M82 258 Q256 216 430 258 L440 460 L72 460 Z" fill="#4D3A2A"/>
+    <path d="M82 258 Q256 216 430 258 L430 280 Q256 242 82 280 Z" fill="#7A5A3B"/>
+    <ellipse cx="319" cy="251" rx="39" ry="8" fill="#EBCFAE" opacity="0.55"/>
+    <path d="M103 290 Q91 350 126 396 Q149 426 190 431"
+          fill="none" stroke="#7A5A3B" stroke-width="8" opacity="0.45"/>
+  </g>
+
+</svg>

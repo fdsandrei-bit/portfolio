@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+  <path d="M334 125
+           C389 95 432 128 438 183
+           L451 309
+           C456 365 430 401 387 398
+           C370 397 356 385 349 368
+           L369 350
+           C384 371 411 366 412 337
+           L399 186
+           C396 148 372 139 344 158 Z"
+        fill="#CDDAAF" stroke="#14261A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M357 148 C390 130 413 151 417 190 L429 316"
+        fill="none" stroke="#F1F0DF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M379 174 C393 190 395 216 397 243"
+        fill="none" stroke="#14261A" stroke-width="3" stroke-linecap="round"/>
+
+</svg>

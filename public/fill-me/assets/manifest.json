@@ -1,0 +1,947 @@
+{
+ "name": "Fill me, if you can",
+ "version": 1,
+ "notes": "Coordenadas de anchor normalizadas (0..1) dentro de size. Ids ausentes caem em placeholder vetorial.",
+ "stage": {
+  "width": 1280,
+  "height": 720
+ },
+ "sprites": [
+  {
+   "id": "cup_back",
+   "src": "character/cup_back.svg",
+   "anchor": [
+    0.5,
+    0.2578
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "cup_sleeve",
+   "src": "character/cup_sleeve.svg",
+   "anchor": [
+    0.5,
+    0.6289
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "cup_lid",
+   "src": "character/cup_lid.svg",
+   "anchor": [
+    0.5,
+    0.2578
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "headband",
+   "src": "character/headband.svg",
+   "anchor": [
+    0.5,
+    0.3398
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "headband_tail_L",
+   "src": "character/headband_tail_L.svg",
+   "anchor": [
+    0.7129,
+    0.3457
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "headband_tail_R",
+   "src": "character/headband_tail_R.svg",
+   "anchor": [
+    0.7129,
+    0.3711
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "arm_L",
+   "src": "character/arm_L.svg",
+   "anchor": [
+    0.3242,
+    0.6172
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "arm_R",
+   "src": "character/arm_R.svg",
+   "anchor": [
+    0.6758,
+    0.6172
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "leg_L",
+   "src": "character/leg_L.svg",
+   "anchor": [
+    0.4258,
+    0.8418
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "leg_R",
+   "src": "character/leg_R.svg",
+   "anchor": [
+    0.5742,
+    0.8418
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_sleepy",
+   "src": "character/eyes_sleepy.svg",
+   "anchor": [
+    0.5,
+    0.4629
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_half",
+   "src": "character/eyes_half.svg",
+   "anchor": [
+    0.5,
+    0.4629
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_open",
+   "src": "character/eyes_open.svg",
+   "anchor": [
+    0.5,
+    0.4629
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_intense",
+   "src": "character/eyes_intense.svg",
+   "anchor": [
+    0.5,
+    0.4668
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_closed",
+   "src": "character/eyes_closed.svg",
+   "anchor": [
+    0.5,
+    0.4668
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_happy",
+   "src": "character/eyes_happy.svg",
+   "anchor": [
+    0.5,
+    0.4766
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_dizzy",
+   "src": "character/eyes_dizzy.svg",
+   "anchor": [
+    0.5,
+    0.4629
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mouth_neutral",
+   "src": "character/mouth_neutral.svg",
+   "anchor": [
+    0.5,
+    0.5625
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mouth_yawn",
+   "src": "character/mouth_yawn.svg",
+   "anchor": [
+    0.5,
+    0.5684
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mouth_smirk",
+   "src": "character/mouth_smirk.svg",
+   "anchor": [
+    0.5,
+    0.5645
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mouth_open",
+   "src": "character/mouth_open.svg",
+   "anchor": [
+    0.5,
+    0.5664
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mouth_grin",
+   "src": "character/mouth_grin.svg",
+   "anchor": [
+    0.5,
+    0.5684
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "cup_front",
+   "src": "character/cup_front.svg",
+   "anchor": [
+    0.5,
+    0.2578
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_waking",
+   "src": "character/eyes_waking.svg",
+   "anchor": [
+    0.5,
+    0.4629
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_alert",
+   "src": "character/eyes_alert.svg",
+   "anchor": [
+    0.5,
+    0.4629
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "eyes_focused",
+   "src": "character/eyes_focused.svg",
+   "anchor": [
+    0.5,
+    0.4629
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mouth_determined",
+   "src": "character/mouth_determined.svg",
+   "anchor": [
+    0.5,
+    0.5664
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "mouth_gasp",
+   "src": "character/mouth_gasp.svg",
+   "anchor": [
+    0.5,
+    0.5664
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "cheeks_warm",
+   "src": "character/cheeks_warm.svg",
+   "anchor": [
+    0.5,
+    0.5273
+   ],
+   "layer": "character",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "energy_spark",
+   "src": "vfx/energy_spark.svg",
+   "anchor": [
+    0.5,
+    0.2656
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "pitcher_handle",
+   "src": "pitcher/pitcher_handle.svg",
+   "anchor": [
+    0.5,
+    0.2832
+   ],
+   "layer": "pitcher",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "pitcher",
+   "src": "pitcher/pitcher.svg",
+   "anchor": [
+    0.5,
+    0.2832
+   ],
+   "layer": "pitcher",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "pitcher_coffee",
+   "src": "pitcher/pitcher_coffee.svg",
+   "anchor": [
+    0.5,
+    0.2832
+   ],
+   "layer": "pitcher",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "pitcher_lid",
+   "src": "pitcher/pitcher_lid.svg",
+   "anchor": [
+    0.5,
+    0.2832
+   ],
+   "layer": "pitcher",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "coffee_droplet",
+   "src": "pitcher/coffee_droplet.svg",
+   "anchor": [
+    0.5,
+    0.1484
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "smoke_puff_01",
+   "src": "vfx/smoke_puff_01.svg",
+   "anchor": [
+    0.5,
+    0.6445
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "smoke_puff_02",
+   "src": "vfx/smoke_puff_02.svg",
+   "anchor": [
+    0.5,
+    0.6445
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "smoke_puff_03",
+   "src": "vfx/smoke_puff_03.svg",
+   "anchor": [
+    0.5,
+    0.6445
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "smoke_puff_04",
+   "src": "vfx/smoke_puff_04.svg",
+   "anchor": [
+    0.5,
+    0.6445
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "smoke_puff_05",
+   "src": "vfx/smoke_puff_05.svg",
+   "anchor": [
+    0.5,
+    0.6445
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "steam_01",
+   "src": "vfx/steam_01.svg",
+   "anchor": [
+    0.5,
+    0.7617
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "steam_02",
+   "src": "vfx/steam_02.svg",
+   "anchor": [
+    0.5,
+    0.7617
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "steam_03",
+   "src": "vfx/steam_03.svg",
+   "anchor": [
+    0.5,
+    0.7617
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "splash_01",
+   "src": "vfx/splash_01.svg",
+   "anchor": [
+    0.5,
+    0.6836
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "splash_02",
+   "src": "vfx/splash_02.svg",
+   "anchor": [
+    0.5,
+    0.6836
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "splash_03",
+   "src": "vfx/splash_03.svg",
+   "anchor": [
+    0.5,
+    0.6836
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "sweat_drop",
+   "src": "vfx/sweat_drop.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "zzz",
+   "src": "vfx/zzz.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "sparkle",
+   "src": "vfx/sparkle.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "sparkles_small",
+   "src": "vfx/sparkles_small.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "bean",
+   "src": "vfx/bean.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "bean_02",
+   "src": "vfx/bean_02.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "exclamation",
+   "src": "vfx/exclamation.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "impact_star",
+   "src": "vfx/impact_star.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "speed_lines",
+   "src": "vfx/speed_lines.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "ninja_swirl",
+   "src": "vfx/ninja_swirl.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "fx",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "ui_fab_coffee",
+   "src": "ui/ui_fab_coffee.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "ui",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "ui_close",
+   "src": "ui/ui_close.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "ui",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "ui_puddle",
+   "src": "ui/ui_puddle.svg",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "layer": "ui",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "bg_wall_light",
+   "src": "scenery/bg_wall_light.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_wall",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "bg_wall_dark",
+   "src": "scenery/bg_wall_dark.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_wall",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "bg_window_light",
+   "src": "scenery/bg_window_light.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_window",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "bg_window_dark",
+   "src": "scenery/bg_window_dark.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_window",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "bg_counter_light",
+   "src": "scenery/bg_counter_light.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_counter",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "bg_counter_dark",
+   "src": "scenery/bg_counter_dark.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_counter",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "bg_lamps_light",
+   "src": "scenery/bg_lamps_light.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_lamps",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "bg_lamps_dark",
+   "src": "scenery/bg_lamps_dark.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "bg_lamps",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "table_top_light",
+   "src": "scenery/table_top_light.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "table_top",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "table_top_dark",
+   "src": "scenery/table_top_dark.svg",
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "layer": "table_top",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "id": "coffee_bean_jar",
+   "src": "decor/coffee_bean_jar.svg",
+   "anchor": [
+    0.5,
+    0.8789
+   ],
+   "layer": "decor",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "sugar_bowl",
+   "src": "decor/sugar_bowl.svg",
+   "anchor": [
+    0.5,
+    0.8789
+   ],
+   "layer": "decor",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "id": "potted_succulent",
+   "src": "decor/potted_succulent.svg",
+   "anchor": [
+    0.5,
+    0.8789
+   ],
+   "layer": "decor",
+   "size": [
+    512,
+    512
+   ]
+  }
+ ]
+}
