@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
 
 const FADE = 0.6; // fraction of the backdrop height scrolled until fully faded
 const BELOW_HERO = 48; // px the backdrop extends below the hero
-const IMAGE = 'assets/hero-backdrop-v2.webp';
+const IMAGE = 'assets/hero-backdrop.webp';
 
 export function HeroBackdrop() {
   const ref = useRef<HTMLDivElement>(null);
