@@ -19,8 +19,20 @@ const SEG: Record<Lang, Record<Section, string>> = {
 
 export const LANG_KEY = 'al.lang';
 
-export const detectLang = (): Lang =>
-  (store.get(LANG_KEY) as Lang | null) ?? (/^pt/i.test(navigator.language || '') ? 'pt' : 'en');
+/** Language of the device/browser: Portuguese if it is set to any pt variant, otherwise English. */
+export const deviceLang = (): Lang => {
+  const primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  return /^pt\b/i.test(primary) ? 'pt' : 'en';
+};
+
+/**
+ * The language a visitor should see: the one they picked with the site's
+ * language switch (remembered), otherwise their device's language.
+ */
+export const detectLang = (): Lang => {
+  const saved = store.get(LANG_KEY);
+  return saved === 'pt' || saved === 'en' ? saved : deviceLang();
+};
 
 export function href(lang: Lang, page: Page, slug?: string): string {
   if (page === 'home') return `#/${lang}/`;
@@ -44,15 +56,19 @@ export function parse(hash: string): Route & { redirect?: boolean } {
 /** Current route; re-renders on hash change. Redirects the bare URL to the detected language. */
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => {
-    const r = parse(location.hash);
-    if (r.redirect) {
+    // On arrival, show the visitor's language even if the link says otherwise
+    // (e.g. a shared #/en/ link opened on a Portuguese phone): same page, their language.
+    const parsed = parse(location.hash);
+    const lang = detectLang();
+    const r: Route = { ...parsed, lang };
+    if (parsed.redirect || parsed.lang !== lang) {
       try {
-        history.replaceState(null, '', href(r.lang, 'home'));
+        history.replaceState(null, '', href(lang, r.page, r.slug));
       } catch {
         /* sandboxed iframes may block this; the route still renders */
       }
     }
-    return r;
+    return { lang: r.lang, page: r.page, slug: r.slug };
   });
   useEffect(() => {
     // Page change: the old page is snapshotted and animated out by the View
