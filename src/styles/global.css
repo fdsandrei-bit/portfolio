@@ -1385,26 +1385,39 @@ p {
   flex-direction: column;
   gap: 8px;
   grid-column: 1 / -1;
+  container-type: inline-size;
 }
+/*
+ * Case image grid (docs/case-image-grid.md). Measured on a 5245-unit-wide set:
+ * columns 1/2/3 with a 61 gap, frame heights 3072 (l) / 1800 (m) / 1400 (s),
+ * corner radius 80. Everything scales with the set width (cqi), and images
+ * fill the frame anchored to the top (cropped at the bottom).
+ */
 .visual__set {
+  --frame-h: calc(100cqi * 3072 / 5245);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 16px;
-  align-items: start;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: calc(100cqi * 61 / 5245);
+}
+.visual__set--m {
+  --frame-h: calc(100cqi * 1800 / 5245);
+}
+.visual__set--s {
+  --frame-h: calc(100cqi * 1400 / 5245);
 }
 .visual__item {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 100%;
-  justify-self: center;
+  min-width: 0;
 }
 .visual__zoom {
   display: block;
   width: 100%;
+  height: var(--frame-h);
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 0;
+  border-radius: calc(100cqi * 80 / 5245);
   overflow: hidden;
   background: var(--ph-fill);
   cursor: zoom-in;
@@ -1412,7 +1425,9 @@ p {
 .visual__zoom img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 .visual figcaption {
   font-family: var(--font-label);

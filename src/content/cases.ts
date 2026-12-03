@@ -21,10 +21,15 @@ export interface CaseMeta {
 
 /** [value, label, 'result' | 'volume'] */
 export type ResultRow = [string, string, 'result' | 'volume'];
-/** [src, tag?, maxWidth?] */
+/** [src, tag?, legacy maxWidth (ignored: the case image grid sets frame sizes)] */
 export type PairItem = [string, string?, string?];
+/**
+ * Frame height of an image set, from the case grid (docs/case-image-grid.md):
+ * 'l' tall (default), 'm' medium, 's' short. Columns follow the number of images.
+ */
+export type FrameSize = 'l' | 'm' | 's';
 /** A visual is either an image set, or a plain string (an image not yet supplied — not rendered). */
-export type Visual = string | { cap: string; img?: string; ba?: [string, string]; pair?: PairItem[] };
+export type Visual = string | { cap: string; img?: string; ba?: [string, string]; pair?: PairItem[]; size?: FrameSize };
 
 export interface CaseCopy {
   snap: string;

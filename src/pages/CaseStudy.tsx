@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useMemo, useState, type CSSProperties, type MouseEvent } from 'react';
 import { HeroDevice } from '../components/HeroDevice';
 import { Lightbox, type LightboxImage } from '../components/Lightbox';
 import { Badge, TagList } from '../components/primitives';
@@ -15,7 +15,7 @@ const splitStep = (s: string): [string, string] => {
   return i > 0 && i < 48 ? [s.slice(0, i + 1), s.slice(i + 2)] : ['', s];
 };
 
-type VisualItem = LightboxImage & { tag?: string; maxWidth?: string; enlarge: string };
+type VisualItem = LightboxImage & { tag?: string; enlarge: string };
 
 export function CaseStudy({ slug }: { slug: Slug }) {
   const { t, lang } = useApp();
@@ -51,16 +51,18 @@ export function CaseStudy({ slug }: { slug: Slug }) {
       const cap = v.cap;
       const alt = `${c.name} — ${cap}`;
       const items: PairItem[] = v.pair ?? (v.ba ? [[v.ba[0], t.cs.before], [v.ba[1], t.cs.after]] : v.img ? [[v.img]] : []);
-      const set: (VisualItem & { index: number })[] = items.map(([src, tag, maxWidth]) => ({
+      const set: (VisualItem & { index: number })[] = items.map(([src, tag]) => ({
         src,
         tag,
-        maxWidth,
         alt: tag ? `${alt} (${tag.toLowerCase()})` : alt,
         caption: tag ? `${cap} · ${tag}` : cap,
         enlarge: `${t.cs.enlarge}: ${tag || cap}`,
         index: n++,
       }));
-      return [{ cap, set }];
+      // Case image grid: 1, 2 or 3 columns by image count (4 → 2 × 2); frame height by size.
+      const count = set.length;
+      const cols = count === 4 ? 2 : Math.min(count, 3);
+      return [{ cap, set, cols, size: v.size ?? 'l' }];
     });
   }, [d, c.name, t]);
   const images = visuals.flatMap((v) => v.set);
@@ -204,9 +206,9 @@ export function CaseStudy({ slug }: { slug: Slug }) {
               <div className="visuals">
                 {visuals.map((v) => (
                   <figure key={v.cap} className="visual">
-                    <div className="visual__set">
+                    <div className={`visual__set visual__set--${v.size}`} style={{ '--cols': v.cols } as CSSProperties}>
                       {v.set.map((p) => (
-                        <div key={p.src} className="visual__item" style={{ maxWidth: p.maxWidth }}>
+                        <div key={p.src} className="visual__item">
                           {p.tag && <span className="eyebrow">{p.tag}</span>}
                           <button type="button" className="visual__zoom" aria-label={p.enlarge} onClick={() => setLb(p.index)}>
                             <img src={p.src} alt={p.alt} loading="lazy" />
