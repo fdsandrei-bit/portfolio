@@ -93,7 +93,7 @@
    * ===================================================================== */
   const TEXTS = {
     pt: {
-      coverAria: 'Jogar Fill me, if you can',
+      coverAria: 'Jogar Fill me, if you can', play: 'Jogar',
     fab: 'Quer um café?', fabStrong: 'Pegue um aqui.',
     fabAria: 'Quer um café? Abrir o mini jogo Fill me, if you can',
     hook: 'Achou que seria fácil assim?',
@@ -120,7 +120,7 @@
       stageAnnounce: [null, 'Ele está acordando...', 'Agora ele está alerta!', 'Foco ninja!', 'Modo turbo!'],
     },
     en: {
-      coverAria: 'Play Fill me, if you can',
+      coverAria: 'Play Fill me, if you can', play: 'Play',
       fab: 'Want some coffee?', fabStrong: 'Grab one here.',
       fabAria: 'Want some coffee? Open the mini game Fill me, if you can',
       hook: 'Thought it would be that easy?',
@@ -1284,6 +1284,7 @@
   --accent: #3E5F2A;         --badge-bg: #E2E7C3;      --badge-text: #2E4420;
   --line: #DDD7C8;           --line-strong: #8A8C78;   --hover: #E2E4CC;
   --flower: #E8A33A;
+  --scrim: rgb(14 24 15 / .72);
   /* ===== Portfólio: botão de contorno e fonte dos títulos ===== */
   --btn2-line: #1E3624;      --btn2-text: #1E3624;
   --font-display: 'Plus Jakarta Sans', 'Roboto Flex', system-ui, sans-serif;
@@ -1302,6 +1303,7 @@
   --text: #E9EAD9;           --text-2: #B3B9A3;
   --accent: #C9D88E;         --badge-bg: #34472A;      --badge-text: #DDE8B8;
   --btn2-line: #9DAE86;      --btn2-text: #D4E3A0;
+  --scrim: rgb(4 8 4 / .8);
   --line: #2F3A2D;           --line-strong: #7E8A75;   --hover: #2B3A26;
   --lima: #4A4A26; --salvia: #34452C; --areia: #4A4330;
   --musgo: #2E4428; --argila: #4D3A2A; --menta: #2D4239;
@@ -1331,10 +1333,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes popin { from { transform: scale(.4) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ---------- Overlay e palco 16:9 ---------- */
-.overlay { font-size: max(12px, calc(var(--u, 1) * 18px)); position: fixed; inset: 0; z-index: ${CONFIG.zIndex}; background: var(--bg-page); display: grid; place-items: center; overflow: hidden;
+.overlay { font-size: max(12px, calc(var(--u, 1) * 18px)); position: fixed; inset: 0; z-index: ${CONFIG.zIndex}; background: var(--scrim); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: grid; place-items: center; overflow: hidden;
   animation: fadein .25s ease-out both; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-.stage { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+.stage { position: relative; overflow: hidden; border-radius: 28px; background: var(--bg-page); box-shadow: 0 24px 64px rgb(0 0 0 / .35); touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
 .stage:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 canvas.bg { transition: filter .5s ease; }
@@ -1364,10 +1366,12 @@ canvas.bg { transition: filter .5s ease; }
 .spacer { flex: 1; }
 .corner { position: absolute; top: .7em; right: .9em; z-index: 6; }
 /* ---------- Capa ---------- */
-.cover { position: absolute; inset: 0; z-index: 5; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--bg-page); cursor: pointer; overflow: hidden; transition: opacity .35s ease; }
-.cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.2,0,0,1); }
-.cover:hover img { transform: scale(1.015); }
-.cover:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.cover { position: absolute; inset: 0; z-index: 5; background: var(--bg-page); cursor: pointer; overflow: hidden; transition: opacity .35s ease; }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.cover-float { position: absolute; left: 50%; top: 86%; transform: translate(-50%, -50%); animation: coverfloat 2.6s ease-in-out infinite; }
+@keyframes coverfloat { 0%,100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - .35em)); } }
+.cover-play { gap: .5em; font-size: 1.15em; padding: .6em 1.7em .6em 1.4em; box-shadow: 0 .5em 1.4em rgb(0 0 0 / .35), 0 0 0 .18em rgb(253 250 241 / .85); }
+.cover-play svg { width: 1.2em; height: 1.2em; }
 .cover.out { opacity: 0; pointer-events: none; }
 
 /* ---------- Botões (estilo do portfólio) ---------- */
@@ -1416,8 +1420,8 @@ canvas.bg { transition: filter .5s ease; }
 
 @media (max-width: 560px) { .fab-start { font-size: 13px; padding-right: 16px; } .spill .label { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .cover, .cover img { transition: none; }
-  .cover:hover img { transform: none; }
+  .cover { transition: none; }
+  .cover-float { animation: none; }
   .bar.hot i, .take .steam path { animation: none; }
   .take .steam path { opacity: .6; }
   .modal, .satisfied, .bubble, .take, .toast, .overlay { animation-duration: .01s; }
@@ -1465,7 +1469,7 @@ canvas.bg { transition: filter .5s ease; }
     <button class="btn primary satisfied" type="button" hidden>${T.satisfied}</button>
     <div class="bubble" hidden aria-hidden="true"></div>
     <div class="toastslot"></div>
-    <button class="cover" type="button" hidden aria-label="${T.coverAria}"><img alt="" draggable="false"></button>
+    <div class="cover" hidden><img alt="" draggable="false"><span class="cover-float"><button class="cover-play btn primary" type="button" aria-label="${T.coverAria}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span class="t-play">${T.play}</span></button></span></div>
   </div>
   <div class="mlayer">
     <section class="modal intro" hidden>
@@ -1488,14 +1492,14 @@ canvas.bg { transition: filter .5s ease; }
 </div>`;
       const $ = (s) => this.root.querySelector(s);
       this.el = {
-        fab: $('.fab-start'), cover: $('.cover'), take: $('.take'), takeOpen: $('.take-open'), takeX: $('.take .x'),
+        fab: $('.fab-start'), cover: $('.cover'), coverPlay: $('.cover-play'), take: $('.take'), takeOpen: $('.take-open'), takeX: $('.take .x'),
         overlay: $('.overlay'), stage: $('.stage'), bg: $('canvas.bg'), fg: $('canvas.fg'), hud: $('.hud'), bar: $('.bar'), barFill: $('.bar i'), pi: $('.spill .pi'),
         fillChip: $('.fillchip'), lvls: this.root.querySelectorAll('.lvl'), badges: this.root.querySelectorAll('.badge'), mute: $('.mute'), close: $('.closebtn'),
         satisfied: $('.satisfied'), bubble: $('.bubble'), toastSlot: $('.toastslot'), intro: $('.modal.intro'), end: $('.modal.end'), start: $('.start'),
         introBest: $('.introbest'), endTitle: $('.end-title'), endSub: $('.endsub'), sFill: $('.s-fill'), sSpill: $('.s-spill'), sLvl: $('.s-lvl'),
         endBest: $('.endbest'), endRow: $('.endrow'), sr: $('.sr'),
       };
-      this.el.cover.querySelector('img').src = opt.assets + 'ui/cover.webp';
+      this.el.cover.querySelector('img').src = opt.assets + 'ui/cover-v2.webp';
       this.bctx = this.el.bg.getContext('2d'); this.fctx = this.el.fg.getContext('2d');
       this.game = new Game(this);
       this.game.reduced = this.mq.matches;
@@ -1533,7 +1537,8 @@ canvas.bg { transition: filter .5s ease; }
       E.takeX.setAttribute('aria-label', T.takeDismiss);
       E.stage.setAttribute('aria-label', T.stageAria);
       E.close.setAttribute('aria-label', T.closeAria);
-      E.cover.setAttribute('aria-label', T.coverAria);
+      E.coverPlay.setAttribute('aria-label', T.coverAria);
+      R.querySelectorAll('.t-play').forEach((n) => (n.textContent = T.play));
       E.mute.setAttribute('aria-label', E.mute.getAttribute('aria-pressed') === 'true' ? T.muteOff : T.muteOn);
       E.takeOpen.setAttribute('aria-label', T.takeAria);
       const L = this.game && this.game.L;
@@ -1588,6 +1593,9 @@ canvas.bg { transition: filter .5s ease; }
       E.close.addEventListener('click', () => this.closeGame());
       E.start.addEventListener('click', () => this.startFromIntro());
       E.cover.addEventListener('click', () => this.leaveCover());
+      let downOnBackdrop = false;
+      E.overlay.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === E.overlay; });
+      E.overlay.addEventListener('click', (e) => { if (e.target === E.overlay && downOnBackdrop) this.closeGame(); downOnBackdrop = false; });
       E.satisfied.addEventListener('click', () => { if (G.screen === 'playing') { E.satisfied.hidden = true; G.endRound('satisfied'); } });
       E.mute.addEventListener('click', () => this.setSound(!this.audio.enabled));
       // ponteiro (mouse e touch)
@@ -1651,7 +1659,7 @@ canvas.bg { transition: filter .5s ease; }
       E.intro.hidden = true; E.intro.classList.remove('out');
       E.cover.hidden = false; E.cover.classList.remove('out');
       document.documentElement.style.setProperty('overflow', 'hidden');
-      setTimeout(() => E.cover.focus(), 50);
+      setTimeout(() => E.coverPlay.focus(), 50);
       this.last = 0; this.loop();
     }
     closeGame() {
@@ -1769,7 +1777,9 @@ canvas.bg { transition: filter .5s ease; }
     /* ---------- Layout 16:9 com letterbox ---------- */
     layout() {
       if (!this.open) return;
-      const o = this.el.overlay, vw = o.clientWidth, vh = o.clientHeight;
+      const o = this.el.overlay, vw0 = o.clientWidth, vh0 = o.clientHeight;
+      const pad = Math.round(Math.min(48, Math.max(12, Math.min(vw0, vh0) * 0.05)));
+      const vw = vw0 - pad * 2, vh = vh0 - pad * 2;
       const w = Math.floor(Math.min(vw, vh * 16 / 9)), h = Math.floor(w * 9 / 16);
       const st = this.el.stage; st.style.width = w + 'px'; st.style.height = h + 'px'; o.style.setProperty('--u', Math.max(w / 1280, Math.min(1, Math.min(vw, vh) / 900)).toFixed(4));
       const dpr = Math.min(CONFIG.stage.maxDpr, window.devicePixelRatio || 1);
