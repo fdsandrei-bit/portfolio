@@ -24,7 +24,13 @@ export function Lightbox({ images, index, onIndex, onClose }: Props) {
   useEffect(() => {
     const returnTo = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    return () => returnTo?.focus?.();
+    // Hide the floating coffee button while open: it sits above everything and
+    // would cover the pager arrows (see .lightbox-open in global.css).
+    document.documentElement.classList.add('lightbox-open');
+    return () => {
+      document.documentElement.classList.remove('lightbox-open');
+      returnTo?.focus?.();
+    };
   }, []);
 
   useEffect(() => {

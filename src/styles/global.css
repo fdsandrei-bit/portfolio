@@ -1719,6 +1719,11 @@ p {
   place-items: center;
   padding: clamp(12px, 4vw, 48px);
 }
+/* The coffee game widget (public/fill-me) floats above every layer: hide it
+   while the lightbox is open so it does not cover the pager. */
+.lightbox-open fill-me-if-you-can {
+  display: none;
+}
 .lightbox figure {
   margin: 0;
   width: 100%;
