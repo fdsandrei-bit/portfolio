@@ -72,7 +72,7 @@ O tema é decidido nesta ordem: atributo do alvo, classe escura, classe `light` 
 - **12 princípios**: squash & stretch com volume preservado, antecipação no copinho e na jarra, poses por estado com springs, follow-through na faixa, nos braços e no líquido, easing em tudo, arcos, ação secundária (piscar, bocejo, suor, vapor, lâmpadas), timing por nível, exagero nas reações, sombra que reage à altura do pulo e expressões por nível.
 - **Acessibilidade**: diálogo com `aria-modal`, foco preso no modal, `Tab` circula pelos botões, `Esc` fecha e o foco volta ao botão de origem. Também dá para jogar só com o teclado: setas movem a jarra e Espaço serve. Mensagens vão para uma região `aria-live` e a barra é um `progressbar`.
 - **Movimento reduzido**: sem parallax nem balanço das lâmpadas, menos partículas e confete sem giro. As animações de CSS ficam praticamente instantâneas.
-- **Som**: Web Audio sintetizado, desligado por padrão, com botão de mute. A escolha vale só para a sessão.
+- **Som**: Web Audio sintetizado, ligado por padrão, com botão de mute (que também silencia a música da capa). A escolha vale só para a sessão.
 - **Desempenho**: sprites rasterizados uma vez por escala e recortados, pools fixos de partículas, fio e poças, DPR limitado a 2, cache da cena por tema (o tema inativo é liberado depois do crossfade) e loop pausado com a aba oculta ou o jogo fechado.
 
 ## Balanceamento (teste automatizado)
@@ -140,4 +140,4 @@ O canvas lê esses tokens do estilo computado sempre que o tema muda. Fio, líqu
 
 ## Música da capa
 
-`assets/audio/cover-music.mp3` ("Ghost", Eggy Toast) toca em loop quando o jogo é aberto, enquanto a capa está na tela. Ao clicar em Jogar (tela de instruções) ou fechar o jogo, ela para com um fade curto. O arquivo só é baixado na primeira abertura, e a música pausa com a aba oculta. Ela não depende do botão de som, que controla só os efeitos.
+`assets/audio/cover-music.mp3` ("Ghost", Eggy Toast) toca em loop quando o jogo é aberto, enquanto a capa está na tela. Ao clicar em Jogar (tela de instruções) ou fechar o jogo, ela para com um fade curto. O arquivo só é baixado na primeira abertura, e a música pausa com a aba oculta. Ela segue o botão de som: silenciar para a música, e religar com a capa aberta a faz voltar.

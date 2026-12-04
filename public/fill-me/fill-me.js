@@ -371,7 +371,7 @@
   };
 
   /* =====================================================================
-   * Áudio — Web Audio sintetizado, desligado por padrão
+   * Áudio — Web Audio sintetizado, ligado por padrão (o jogador pode silenciar)
    * ===================================================================== */
   class Synth {
     constructor() { this.enabled = false; this.ctx = null; this.master = null; this.pourNode = null; this.noise = null; }
@@ -1630,7 +1630,7 @@ canvas.bg { transition: filter .5s ease; }
       // pausa com a aba oculta
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) { cancelAnimationFrame(this.raf); this.raf = 0; this.audio.suspend(); if (this.music) this.music.pause(); G.pointer.down = false; G.keys.pour = false; }
-        else if (this.open) { this.audio.resume(); this.loop(); if (this.musicOn) this.playMusic(); }
+        else if (this.open) { this.audio.resume(); this.loop(); if (this.musicOn && this.audio.enabled) this.playMusic(); }
       });
       document.addEventListener('keydown', (e) => { if (this.open && e.key === 'Escape') { e.preventDefault(); this.closeGame(); } });
       this.ro = new ResizeObserver(() => this.layout());
@@ -1662,6 +1662,9 @@ canvas.bg { transition: filter .5s ease; }
       document.documentElement.style.setProperty('overflow', 'hidden');
       setTimeout(() => E.coverPlay.focus(), 50);
       this.last = 0; this.loop();
+      // Som ligado por padrão; vale a escolha do jogador na sessão. Feito aqui,
+      // no clique que abre o jogo, para o navegador liberar o áudio.
+      this.setSound(this.session.sound !== false);
       this.startMusic();
     }
     closeGame() {
@@ -1676,13 +1679,13 @@ canvas.bg { transition: filter .5s ease; }
     }
     /* Música da capa: toca em loop enquanto a capa está aberta (o clique que
        abre o jogo libera o autoplay) e para com fade ao ir para as instruções
-       ou ao fechar. Carregada só na primeira abertura. */
+       ou ao fechar. Segue o botão de som. Carregada só na primeira abertura. */
     startMusic() {
       if (!this.musicSrc) return;
       if (!this.music) { this.music = new Audio(this.musicSrc); this.music.loop = true; this.music.preload = 'auto'; }
       clearInterval(this.musicFade); this.musicOn = true;
       this.music.currentTime = 0; this.music.volume = CONFIG.audio.musicVolume;
-      this.playMusic();
+      if (this.audio.enabled) this.playMusic();
     }
     playMusic() { const p = this.music && this.music.play(); if (p && p.catch) p.catch(() => {}); }
     stopMusic() {
@@ -1797,6 +1800,8 @@ canvas.bg { transition: filter .5s ease; }
       const b = this.el.mute; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? T.muteOff : T.muteOn);
       b.innerHTML = on ? ICONS.soundOn : ICONS.soundOff;
       this.session.sound = on; this.writeSession();
+      // O mute vale também para a música da capa.
+      if (this.music) { if (!on) { clearInterval(this.musicFade); this.music.pause(); this.music.volume = CONFIG.audio.musicVolume; } else if (this.musicOn) this.playMusic(); }
     }
 
     /* ---------- Layout 16:9 com letterbox ---------- */
