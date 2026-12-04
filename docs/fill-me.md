@@ -16,6 +16,7 @@ fill-me/
     ├── scenery/        ← 5 camadas × _light/_dark (1920×1080)
     ├── vfx/            ← fumaça, vapor, respingos, grãos, zzz, brilhos etc.
     ├── ui/             ← ui_fab_coffee, ui_close, ui_puddle
+    ├── audio/          ← cover-music.mp3 (música da capa)
     └── decor/          ← enfeites opcionais do balcão
 ```
 
@@ -122,7 +123,8 @@ O começo é tranquilo e o final (Focado e Turbo) é o trecho que exige atençã
 | `parallax.*` | Deslocamento por camada (2 a 6 px) |
 | `scene.*` | Atenuação do fundo, duração do crossfade (400 ms) e balanço das lâmpadas |
 | `timing.*` | Atrasos dos modais de fim, entrada da rodada e duração do aviso |
-| `audio.masterVolume` | Volume geral |
+| `audio.masterVolume` | Volume geral dos efeitos |
+| `audio.musicVolume / musicFadeMs` | Volume da música da capa (0,5) e duração do fade ao parar (450 ms) |
 | `storage.bestKey / sessionKey` | Chaves de `localStorage` e `sessionStorage` |
 | `zIndex` | Camada do overlay |
 
@@ -135,3 +137,7 @@ Os textos da interface ficam no objeto `T`, logo abaixo do `CONFIG` (também em 
 - **Fixos nos dois temas**: `--flower`, `--coffee-dark`, `--coffee-mid`, `--crema`, `--eye-white`, `--eye-ink`.
 
 O canvas lê esses tokens do estilo computado sempre que o tema muda. Fio, líquido, poças, sombra, confete, poeira e placeholders seguem a paleta, e nenhuma cor de interface fica solta no código.
+
+## Música da capa
+
+`assets/audio/cover-music.mp3` ("Ghost", Eggy Toast) toca em loop quando o jogo é aberto, enquanto a capa está na tela. Ao clicar em Jogar (tela de instruções) ou fechar o jogo, ela para com um fade curto. O arquivo só é baixado na primeira abertura, e a música pausa com a aba oculta. Ela não depende do botão de som, que controla só os efeitos.

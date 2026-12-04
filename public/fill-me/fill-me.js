@@ -82,7 +82,7 @@
     parallax: { wall: 2, window: 2.5, counter: 3.5, lamps: 4.5, foreground: 6 },
     scene: { backgroundDim: 0.10, themeCrossfadeMs: 400, lampSwayDeg: 1.4 },
     timing: { winModalDelay: 1.5, loseModalDelay: 1.8, satisfiedModalDelay: 0.7, startDelay: 0.85, toastMs: 2400 },
-    audio: { masterVolume: 0.45 },
+    audio: { masterVolume: 0.45, musicVolume: 0.5, musicFadeMs: 450 },
     storage: { bestKey: 'fillme.best', sessionKey: 'fillme.session' },
     zIndex: 2147483000,
   };
@@ -1500,6 +1500,7 @@ canvas.bg { transition: filter .5s ease; }
         endBest: $('.endbest'), endRow: $('.endrow'), sr: $('.sr'),
       };
       this.el.cover.querySelector('img').src = opt.assets + 'ui/cover-v2.webp';
+      this.musicSrc = opt.assets + 'audio/cover-music.mp3';
       this.bctx = this.el.bg.getContext('2d'); this.fctx = this.el.fg.getContext('2d');
       this.game = new Game(this);
       this.game.reduced = this.mq.matches;
@@ -1628,8 +1629,8 @@ canvas.bg { transition: filter .5s ease; }
       });
       // pausa com a aba oculta
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { cancelAnimationFrame(this.raf); this.raf = 0; this.audio.suspend(); G.pointer.down = false; G.keys.pour = false; }
-        else if (this.open) { this.audio.resume(); this.loop(); }
+        if (document.hidden) { cancelAnimationFrame(this.raf); this.raf = 0; this.audio.suspend(); if (this.music) this.music.pause(); G.pointer.down = false; G.keys.pour = false; }
+        else if (this.open) { this.audio.resume(); this.loop(); if (this.musicOn) this.playMusic(); }
       });
       document.addEventListener('keydown', (e) => { if (this.open && e.key === 'Escape') { e.preventDefault(); this.closeGame(); } });
       this.ro = new ResizeObserver(() => this.layout());
@@ -1661,21 +1662,45 @@ canvas.bg { transition: filter .5s ease; }
       document.documentElement.style.setProperty('overflow', 'hidden');
       setTimeout(() => E.coverPlay.focus(), 50);
       this.last = 0; this.loop();
+      this.startMusic();
     }
     closeGame() {
       if (!this.open) return;
       this.open = false; cancelAnimationFrame(this.raf); this.raf = 0;
       this.audio.stopPour(); this.game.screen = 'closed'; this.game.pointer.down = false;
+      this.stopMusic();
       this.el.overlay.hidden = true;
       document.documentElement.style.removeProperty('overflow');
       const back = this.session.take && !this.el.take.hidden ? this.el.takeOpen : this.el.fab;
       back.focus();
+    }
+    /* Música da capa: toca em loop enquanto a capa está aberta (o clique que
+       abre o jogo libera o autoplay) e para com fade ao ir para as instruções
+       ou ao fechar. Carregada só na primeira abertura. */
+    startMusic() {
+      if (!this.musicSrc) return;
+      if (!this.music) { this.music = new Audio(this.musicSrc); this.music.loop = true; this.music.preload = 'auto'; }
+      clearInterval(this.musicFade); this.musicOn = true;
+      this.music.currentTime = 0; this.music.volume = CONFIG.audio.musicVolume;
+      this.playMusic();
+    }
+    playMusic() { const p = this.music && this.music.play(); if (p && p.catch) p.catch(() => {}); }
+    stopMusic() {
+      const m = this.music; this.musicOn = false;
+      if (!m || m.paused) return;
+      clearInterval(this.musicFade);
+      const v0 = m.volume, steps = 15, dt = CONFIG.audio.musicFadeMs / steps; let i = 0;
+      this.musicFade = setInterval(() => {
+        i++; m.volume = Math.max(0, v0 * (1 - i / steps));
+        if (i >= steps) { clearInterval(this.musicFade); m.pause(); m.volume = CONFIG.audio.musicVolume; }
+      }, dt);
     }
     /* Capa: o primeiro clique leva à abertura com as instruções e o "Iniciar". */
     leaveCover() {
       const E = this.el;
       if (E.cover.hidden || E.cover.classList.contains('out')) return;
       this.audio.click();
+      this.stopMusic();
       E.cover.classList.add('out'); setTimeout(() => (E.cover.hidden = true), 350);
       E.intro.hidden = false; E.intro.classList.remove('out'); this.positionModals();
       setTimeout(() => E.start.focus(), 60);
