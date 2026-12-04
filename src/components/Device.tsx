@@ -19,7 +19,8 @@ const MOCKUP_SCALE: Record<DeviceKind, number> = { phone: 743 / 539, ipad: 1, ma
 export function Device({ kind, src, mockup, size = 'card' }: { kind: DeviceKind; src: string; mockup?: string; size?: 'card' | 'carousel' }) {
   if (mockup) {
     const w = `calc(${WIDTH[kind][size]} * ${MOCKUP_SCALE[kind].toFixed(4)})`;
-    return <img className="device-img" src={mockup} alt="" style={{ width: w }} />;
+    // In the carousel the stage height varies, so CSS sizes the image by height.
+    return <img className="device-img" src={mockup} alt="" style={size === 'card' ? { width: w } : undefined} />;
   }
   return (
     <span className={`device device--${kind}`} style={{ width: WIDTH[kind][size] }}>

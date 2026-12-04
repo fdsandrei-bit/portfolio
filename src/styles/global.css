@@ -607,14 +607,20 @@ p {
     transform: translateX(-50%) scale(1.14);
   }
 }
+/* Sized by the stage height so the zoomed hover state keeps a margin; the
+   phone (not its shadow, which sits below it) is centred: --phone-cy is the
+   phone's centre as a share of the image height. */
 .carousel__stage .device-img {
+  --phone-cy: 45.3%;
   top: 50%;
-  transform: translate(-50%, -50%);
-  transform-origin: 50% 50%;
+  width: auto;
+  height: 76%;
+  transform: translate(-50%, calc(-1 * var(--phone-cy)));
+  transform-origin: 50% var(--phone-cy);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .carousel__item.zoom-on-hover:hover .carousel__stage .device-img {
-    transform: translate(-50%, -50%) scale(1.14);
+    transform: translate(-50%, calc(-1 * var(--phone-cy))) scale(1.14);
   }
 }
 /* Hero carousel: the stage height follows the hero box, so keep the device
