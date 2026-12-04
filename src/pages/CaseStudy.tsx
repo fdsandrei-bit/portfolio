@@ -8,6 +8,7 @@ import { useDesktop, useReducedMotion } from '../lib/hooks';
 import { href } from '../lib/router';
 import { Icon } from '../components/Icon';
 import { Liquid } from '../components/Liquid';
+import { frameSizes, srcSetFor } from '../lib/img-sizes';
 
 /** "Title: body" → bold title + body (only when the colon comes early). */
 const splitStep = (s: string): [string, string] => {
@@ -211,7 +212,7 @@ export function CaseStudy({ slug }: { slug: Slug }) {
                         <div key={p.src} className="visual__item">
                           {p.tag && <span className="eyebrow">{p.tag}</span>}
                           <button type="button" className="visual__zoom" aria-label={p.enlarge} onClick={() => setLb(p.index)}>
-                            <img src={p.src} alt={p.alt} loading="lazy" />
+                            <img src={p.src} srcSet={srcSetFor(p.src)} sizes={frameSizes(v.cols)} alt={p.alt} loading="lazy" />
                           </button>
                         </div>
                       ))}
