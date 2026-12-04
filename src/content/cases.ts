@@ -13,6 +13,12 @@ export interface CaseMeta {
   name: string;
   kind: DeviceKind;
   device: string;
+  /**
+   * Ready-made device mockups (PNG/AVIF with transparency) that replace the
+   * CSS device frames: `card` (front view, Home/Work cards and carousel; the
+   * phone centred horizontally) and `hero` (case header, tilted).
+   */
+  mockup?: { card: string; hero: string };
   client: string;
   track: Track;
   status: Status;
@@ -55,7 +61,7 @@ export const isSlug = (s: string): s is Slug => (ORDER as readonly string[]).inc
 
 export const CASES: Record<Slug, CaseMeta> = {
   podj: { name: 'Pet Owner Digital Journey (PODJ)', kind: 'mac', device: 'assets/podj-home.avif', client: 'MSD Animal Health', track: 'leadership', status: 'launched', tags: ['strategy', 'research'] },
-  mypet: { name: 'MyPet.com', kind: 'phone', device: 'assets/mypet-mobile-v2.avif', client: 'MSD Animal Health', track: 'operational', status: 'launched', tags: ['platform'] },
+  mypet: { name: 'MyPet.com', kind: 'phone', device: 'assets/mypet-mobile-v2.avif', mockup: { card: 'assets/mypet-mockup-card.avif', hero: 'assets/mypet-mockup-hero.avif' }, client: 'MSD Animal Health', track: 'operational', status: 'launched', tags: ['platform'] },
   'xis-design-system': { name: 'Xis Design System', kind: 'mac', device: 'assets/xis-device-v4.avif', client: 'Pluxee', track: 'operational', status: 'launched', tags: ['ds', 'ai'] },
   mapp365: { name: 'MAPP365', kind: 'ipad', device: 'assets/mapp365-welcome-tablet.avif', client: 'MSD Animal Health', track: 'operational', status: 'prototype', tags: ['platform'] },
   templates: { name: 'Web Page and Email Templates', kind: 'mac', device: 'assets/templates-device.avif', client: 'MSD Animal Health', track: 'operational', status: 'launched', tags: ['ds'] },

@@ -68,7 +68,7 @@ export function HeroCarousel({ cases }: { cases: CaseCardData[] }) {
             </span>
             <span className="carousel__name">{c.name}</span>
             <span aria-hidden="true" className="carousel__stage" style={{ background: c.tone }}>
-              <Device kind={c.kind} src={c.device} size="carousel" />
+              <Device kind={c.kind} src={c.device} mockup={c.mockup} size="carousel" />
             </span>
           </a>
         );

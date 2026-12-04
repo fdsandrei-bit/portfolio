@@ -8,7 +8,7 @@ export function CaseCard({ c }: { c: CaseCardData }) {
   return (
     <article className="case-card zoom-on-hover">
       <div className="thumb" aria-hidden="true" style={{ background: c.tone }}>
-        <Device kind={c.kind} src={c.device} />
+        <Device kind={c.kind} src={c.device} mockup={c.mockup} />
       </div>
       <div className="case-card__body">
         <div className="case-card__meta">

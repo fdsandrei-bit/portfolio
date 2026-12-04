@@ -115,7 +115,7 @@ export function CaseStudy({ slug }: { slug: Slug }) {
             <p className="cs-header__snap">{d.snap}</p>
             <TagList tags={d.tags} label={t.cs.tagsLabel} />
           </div>
-          <HeroDevice kind={c.kind} src={c.device} alt={c.name + t.cs.on[c.kind]} />
+          <HeroDevice kind={c.kind} src={c.device} mockup={c.mockup?.hero} alt={c.name + t.cs.on[c.kind]} />
         </div>
         <dl className="meta-grid">
           {meta.map(([k, v]) => (

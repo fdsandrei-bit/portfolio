@@ -592,6 +592,31 @@ p {
     transform: translateX(-50%) scale(1.14);
   }
 }
+/* Ready-made mockup image in place of the CSS device (see CaseMeta.mockup). */
+.device-img {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .zoom-on-hover:hover .device-img {
+    transform: translateX(-50%) scale(1.14);
+  }
+}
+.carousel__stage .device-img {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carousel__item.zoom-on-hover:hover .carousel__stage .device-img {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
 /* Hero carousel: the stage height follows the hero box, so keep the device
    centred vertically (cards keep it pinned near the top, peeking out). */
 .carousel__stage .device {
@@ -1181,6 +1206,21 @@ p {
 .hero-device--phone .hero-device__screen {
   aspect-ratio: 1179 / 2556;
   border-radius: 25px;
+}
+.hero-device--img {
+  flex: 0 0 auto;
+}
+.hero-device__mockup {
+  position: relative;
+  cursor: none;
+}
+.hero-device__mockup img {
+  display: block;
+  height: 352px;
+  width: auto;
+}
+.lens.lens--mockup {
+  background-color: var(--bg);
 }
 .lens {
   position: absolute;

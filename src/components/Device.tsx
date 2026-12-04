@@ -9,8 +9,18 @@ const WIDTH: Record<DeviceKind, Record<'card' | 'carousel', string>> = {
 /** 800px copy of a device screenshot (public/assets/thumbs), for small mockups. */
 const thumb = (src: string) => src.replace('assets/', 'assets/thumbs/');
 
+/**
+ * Width of a ready-made mockup image relative to the CSS phone: the image
+ * also holds the shadow and transparent margin around the phone.
+ */
+const MOCKUP_SCALE: Record<DeviceKind, number> = { phone: 743 / 539, ipad: 1, mac: 1 };
+
 /** Small flat device mockup used inside card thumbnails and the hero carousel. */
-export function Device({ kind, src, size = 'card' }: { kind: DeviceKind; src: string; size?: 'card' | 'carousel' }) {
+export function Device({ kind, src, mockup, size = 'card' }: { kind: DeviceKind; src: string; mockup?: string; size?: 'card' | 'carousel' }) {
+  if (mockup) {
+    const w = `calc(${WIDTH[kind][size]} * ${MOCKUP_SCALE[kind].toFixed(4)})`;
+    return <img className="device-img" src={mockup} alt="" style={{ width: w }} />;
+  }
   return (
     <span className={`device device--${kind}`} style={{ width: WIDTH[kind][size] }}>
       <span className="device__bezel">

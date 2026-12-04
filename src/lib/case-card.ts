@@ -22,6 +22,7 @@ export function caseCard(slug: Slug, lang: Lang) {
     tagKeys: c.tags,
     track: c.track,
     device: c.device,
+    mockup: c.mockup?.card,
     kind: c.kind,
     tone: `var(--tone-${i % 6})`,
   };

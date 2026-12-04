@@ -7,9 +7,9 @@ import type { DeviceKind } from '../content/cases';
 
 const ZOOM = 2.5;
 
-export function HeroDevice({ kind, src, alt }: { kind: DeviceKind; src: string; alt: string }) {
+export function HeroDevice({ kind, src, mockup, alt }: { kind: DeviceKind; src: string; mockup?: string; alt: string }) {
   const lens = useRef<HTMLSpanElement>(null);
-  const bg = `url("${src}")`;
+  const bg = `url("${mockup ?? src}")`;
 
   const move = (e: MouseEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
@@ -34,6 +34,19 @@ export function HeroDevice({ kind, src, alt }: { kind: DeviceKind; src: string; 
     lens.current.style.opacity = '0';
     lens.current.style.transform = 'scale(.6)';
   };
+
+  // Ready-made mockup image (already tilted, with its shadow): no CSS frame,
+  // the lens magnifies the image itself.
+  if (mockup) {
+    return (
+      <div className="hero-device hero-device--img">
+        <div className="hero-device__mockup" role="img" aria-label={alt} onMouseMove={move} onMouseLeave={out}>
+          <img src={mockup} alt="" />
+          <span ref={lens} aria-hidden="true" className="lens lens--mockup" style={{ backgroundImage: bg }} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`hero-device hero-device--${kind}`}>
