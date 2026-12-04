@@ -1752,8 +1752,9 @@ canvas.bg { transition: filter .5s ease; }
         first = mk(T.retry, 'primary', () => { this.audio.click(); this.newRound(); });
         mk(T.close, 'secondary', () => this.closeGame());
       } else {
-        first = mk(T.takeAway, 'primary', () => { this.audio.click(); this.takeAway(fill); });
+        // "Levar o café" (ação principal) fica à direita.
         mk(T.another, 'secondary', () => { this.audio.click(); this.newRound(); });
+        first = mk(T.takeAway, 'primary', () => { this.audio.click(); this.takeAway(fill); });
       }
       E.end.hidden = false; E.end.classList.remove('out'); this.positionModals();
       this.say(`${E.endTitle.textContent} ${T.summary(fill, spillPct, G.L.name)}`);
