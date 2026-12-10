@@ -1220,10 +1220,14 @@ p {
   position: relative;
   cursor: none;
 }
+/* Fits a 440 x 352 box keeping the image's proportions: portrait mockups
+   take the full height, landscape ones the full width. */
 .hero-device__mockup img {
   display: block;
-  height: 352px;
   width: auto;
+  height: auto;
+  max-height: 352px;
+  max-width: min(440px, calc(100vw - 88px));
 }
 .lens.lens--mockup {
   background-color: var(--bg);
