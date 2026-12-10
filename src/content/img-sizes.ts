@@ -12,5 +12,13 @@ export const IMG_SIZES: Record<string, number[]> = {
   'assets/mypet-09.avif': [300, 450, 600, 900, 1300],
   'assets/mypet-10.avif': [300, 450, 600, 900, 1300, 1800],
   'assets/mypet-11.webp': [300, 450, 600, 900, 1300],
-  'assets/mypet-12.webp': [300, 450, 600, 900, 1300]
+  'assets/mypet-12.webp': [300, 450, 600, 900, 1300],
+  'assets/mapp365-01.webp': [300, 450, 600, 900, 1300, 1800],
+  'assets/mapp365-02.webp': [300, 450, 600, 900, 1300, 1800],
+  'assets/mapp365-03.webp': [300, 450, 600, 900, 1300, 1800],
+  'assets/mapp365-04.webp': [300, 450, 600, 900, 1300, 1800],
+  'assets/mapp365-05.webp': [300, 450, 600, 900, 1300],
+  'assets/mapp365-06.webp': [300, 450, 600, 900, 1300],
+  'assets/mapp365-07.webp': [300, 450, 600, 900, 1300, 1800],
+  'assets/mapp365-08.webp': [300, 450, 600, 900, 1300, 1800]
 };
