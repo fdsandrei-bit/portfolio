@@ -16,11 +16,11 @@ const thumb = (src: string) => src.replace('assets/', 'assets/thumbs/');
 const MOCKUP_SCALE: Record<DeviceKind, number> = { phone: 743 / 539, ipad: 1, mac: 1 };
 
 /** Small flat device mockup used inside card thumbnails and the hero carousel. */
-export function Device({ kind, src, mockup, mockupWidth, size = 'card' }: { kind: DeviceKind; src: string; mockup?: string; mockupWidth?: string; size?: 'card' | 'carousel' }) {
+export function Device({ kind, src, mockup, mockupWidth, mockupTop, size = 'card' }: { kind: DeviceKind; src: string; mockup?: string; mockupWidth?: string; mockupTop?: string; size?: 'card' | 'carousel' }) {
   if (mockup) {
     const w = mockupWidth ?? `calc(${WIDTH[kind][size]} * ${MOCKUP_SCALE[kind].toFixed(4)})`;
     // In the carousel the stage height varies, so CSS sizes the image by height.
-    return <img className="device-img" src={mockup} alt="" style={size === 'card' ? { width: w } : undefined} />;
+    return <img className="device-img" src={mockup} alt="" style={size === 'card' ? { width: w, top: mockupTop } : undefined} />;
   }
   return (
     <span className={`device device--${kind}`} style={{ width: WIDTH[kind][size] }}>
