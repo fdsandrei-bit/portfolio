@@ -1,6 +1,9 @@
 /*
  * Case-study content (from the Portfolio Content Blueprint, Oct 2026).
- * To add a case: add an entry to CASES + CONTENT and its slug to ORDER.
+ * To add a case: add an entry to CASES + CONTENT and its slug to ALL_SLUGS and
+ * ORDER. To archive one, take its slug out of ORDER only: its content stays
+ * here, but it leaves the cards, the carousel and the case navigation, and its
+ * URL shows the not-found page.
  */
 import type { Lang } from './strings';
 
@@ -58,8 +61,10 @@ export interface CaseCopy {
 }
 
 /** Case order: reorder slugs to change Work, Home and "next case". */
-export const ORDER = ['podj', 'mypet', 'xis-design-system', 'mapp365', 'templates', 'discovery-dashboard'] as const;
-export type Slug = (typeof ORDER)[number];
+export const ALL_SLUGS = ['podj', 'mypet', 'xis-design-system', 'mapp365', 'templates', 'discovery-dashboard'] as const;
+export type Slug = (typeof ALL_SLUGS)[number];
+/** Published cases, in display order. Archived: templates. */
+export const ORDER: readonly Slug[] = ['podj', 'mypet', 'xis-design-system', 'mapp365', 'discovery-dashboard'];
 
 export const isSlug = (s: string): s is Slug => (ORDER as readonly string[]).includes(s);
 

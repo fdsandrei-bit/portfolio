@@ -41,7 +41,7 @@ const en = {
   hl: [
     ['~US$660k', 'saved by retiring 33 regional sites into MyPet.com'],
     ['2 wk → 3 days', 'to create a flow, with the design system + AI'],
-    ['16', 'agencies still using the email templates, 2 years on'],
+    ['~800', 'audits on the MAPP365 platform worldwide'],
     ['160+', 'high-intent moments mapped with 13 global leaders'],
   ] as [string, string][],
   thread: 'From fragmentation to a single source of truth',
@@ -150,7 +150,7 @@ const pt: Strings = {
   hl: [
     ['~US$660k', 'economizados ao encerrar 33 sites regionais no MyPet.com'],
     ['2 sem → 3 dias', 'para criar um fluxo, com design system + IA'],
-    ['16', 'agências ainda usam os templates de e‑mail, 2 anos depois'],
+    ['~800', 'auditorias na plataforma MAPP365 no mundo'],
     ['160+', 'momentos de alta intenção mapeados com 13 líderes globais'],
   ],
   thread: 'Da fragmentação para uma fonte única de verdade',
