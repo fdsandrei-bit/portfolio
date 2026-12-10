@@ -23,6 +23,7 @@ export function caseCard(slug: Slug, lang: Lang) {
     track: c.track,
     device: c.device,
     mockup: c.mockup?.card,
+    mockupWidth: c.mockup?.cardWidth,
     kind: c.kind,
     tone: `var(--tone-${i % 6})`,
   };

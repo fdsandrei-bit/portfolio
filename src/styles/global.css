@@ -614,7 +614,9 @@ p {
   --phone-cy: 45.3%;
   top: 50%;
   width: auto;
-  height: 76%;
+  height: auto;
+  max-height: 76%;
+  max-width: 80%;
   transform: translate(-50%, calc(-1 * var(--phone-cy)));
   transform-origin: 50% var(--phone-cy);
 }
