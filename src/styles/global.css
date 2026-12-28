@@ -363,7 +363,7 @@ p {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 var(--nav-px);
+  padding: 0 11px; /* icon-only; widens on hover, see .nav-label */
   text-decoration: none;
   font-size: var(--nav-fs);
   font-weight: var(--nav-weight);
@@ -371,13 +371,52 @@ p {
   color: var(--nav-fg);
 }
 .site-nav a {
-  transition: color 0.3s;
+  transition:
+    color 0.3s,
+    padding 0.35s cubic-bezier(0.3, 0.8, 0.4, 1);
 }
 .site-nav a:hover {
   color: var(--nav-hover-fg);
 }
 .site-nav a[aria-current='page'] {
   color: var(--nav-on-fg);
+}
+/* Desktop nav: icon-only buttons; the label slides out to the right of the
+   icon on hover / keyboard focus. It stays in the DOM, so screen readers
+   still read it. */
+.nav-icon {
+  --icon-size: 22px;
+  flex: none;
+}
+.site-nav .nav-label {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width 0.35s cubic-bezier(0.3, 0.8, 0.4, 1),
+    margin-left 0.35s cubic-bezier(0.3, 0.8, 0.4, 1),
+    opacity 0.2s;
+}
+.site-nav a:hover .nav-label,
+.site-nav a:focus-visible .nav-label {
+  max-width: 120px;
+  margin-left: 8px;
+  opacity: 1;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  padding-right: 16px;
+}
+/* Mobile menu keeps icon and label side by side. */
+.mobile-menu__nav .nav-icon {
+  margin-right: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-label {
+    transition: none;
+  }
 }
 .site-header__divider {
   width: 1px;

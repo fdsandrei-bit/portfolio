@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/app-context';
 import { useWide } from '../lib/hooks';
 import { href, type Page } from '../lib/router';
+import { Icon, type IconName } from './Icon';
 import { LampCord } from './LampCord';
 import { LangSwitch } from './LangSwitch';
 import { Liquid } from './Liquid';
 import { LinkedInIcon, ThemeToggle } from './primitives';
 
 const NAV: Page[] = ['home', 'work', 'about', 'contact'];
+/** Material Symbols Rounded icon per nav item (filled on the current page). */
+const NAV_ICON: Record<string, 'home' | 'work' | 'person' | 'mail'> = { home: 'home', work: 'work', about: 'person', contact: 'mail' };
 
 export function Header() {
   const { t, lang, route } = useApp();
@@ -28,7 +31,8 @@ export function Header() {
   const items = NAV.map((k) => (
     <li key={k}>
       <a href={href(lang, k)} aria-current={current === k ? 'page' : undefined} data-liquid-item>
-        {t.nav[k as keyof typeof t.nav]}
+        <Icon name={`${NAV_ICON[k]}_rounded${current === k ? '_fill' : ''}` as IconName} className="nav-icon" />
+        <span className="nav-label">{t.nav[k as keyof typeof t.nav]}</span>
       </a>
     </li>
   ));
