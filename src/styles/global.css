@@ -795,15 +795,13 @@ p {
   margin-top: 8px;
 }
 
-/* One box for all cards: same background, cards split only by a divider.
-   The box runs to the screen edge, so the next case reads as a continuation. */
+/* One case at a time: each card fills the box; the next slides in from the right. */
 .carousel {
   flex: 1 1 0%;
   min-width: 0;
   min-height: 420px;
   position: relative;
   overflow: hidden;
-  margin-right: calc(-1 * var(--gutter));
   background: var(--card-bg);
   border-radius: var(--r-xl);
 }
@@ -812,14 +810,13 @@ p {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 80%;
+  width: 100%;
   transform-origin: left center;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 16px;
   background: var(--card-bg);
-  border-right: 1px solid var(--line);
   text-decoration: none;
   color: var(--ink);
 }
@@ -850,8 +847,8 @@ p {
 .carousel__toggle {
   position: absolute;
   z-index: 50;
-  bottom: 12px;
-  right: calc(var(--gutter) + 12px);
+  bottom: 28px;
+  right: 28px;
   width: 44px;
   height: 44px;
   border-radius: 50%;

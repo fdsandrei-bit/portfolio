@@ -1,6 +1,6 @@
 /*
- * Hero carousel: cards slide left every 2.8s; the outgoing card shrinks and
- * fades behind the stack. Pauses on hover/focus, via its button, and when
+ * Hero carousel: one case at a time. Cards slide left every 2.8s; the
+ * outgoing card shrinks and fades as the next one slides in. Pauses on hover/focus, via its button, and when
  * the user prefers reduced motion.
  */
 import { useEffect, useRef, useState } from 'react';

@@ -31,3 +31,7 @@ export function caseCard(slug: Slug, lang: Lang) {
 }
 
 export const allCases = (lang: Lang) => ORDER.map((s) => caseCard(s, lang));
+
+/** Cases shown in the Home hero carousel, in this order. */
+export const CAROUSEL: readonly Slug[] = ['mapp365', 'mypet', 'xis-design-system'];
+export const carouselCases = (lang: Lang) => CAROUSEL.map((s) => caseCard(s, lang));

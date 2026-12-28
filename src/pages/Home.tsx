@@ -4,7 +4,7 @@ import { HeroCarousel } from '../components/HeroCarousel';
 import { LinkedInButton } from '../components/primitives';
 import { EMAIL } from '../content/strings';
 import { useApp } from '../lib/app-context';
-import { allCases } from '../lib/case-card';
+import { allCases, carouselCases } from '../lib/case-card';
 import { useReducedMotion, useWide } from '../lib/hooks';
 import { href } from '../lib/router';
 import { Icon } from '../components/Icon';
@@ -39,7 +39,7 @@ export function Home() {
             <LinkedInButton />
           </div>
         </div>
-        {wide && <HeroCarousel cases={cases} />}
+        {wide && <HeroCarousel cases={carouselCases(lang)} />}
       </section>
 
       <section aria-labelledby="hl-title" className="highlights">
