@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useState } from 'react';
 import { CaseGrid } from '../components/CaseCard';
 import { HeroCarousel } from '../components/HeroCarousel';
 import { LinkedInButton } from '../components/primitives';
@@ -16,25 +16,12 @@ export function Home() {
   const wide = useWide();
   const cases = allCases(lang);
 
-  // Hovering the profile enlarges it and shrinks the headline (CSS). Pin the
-  // box height while that happens, so the box keeps its size.
-  const unlockTimer = useRef<number>(undefined);
-  const lockBox = (e: PointerEvent<HTMLElement>) => {
-    const box = e.currentTarget.closest<HTMLElement>('.hero__box');
-    window.clearTimeout(unlockTimer.current);
-    if (box && !box.style.minHeight) box.style.minHeight = `${box.offsetHeight}px`;
-  };
-  const unlockBox = (e: PointerEvent<HTMLElement>) => {
-    const box = e.currentTarget.closest<HTMLElement>('.hero__box');
-    unlockTimer.current = window.setTimeout(() => box && (box.style.minHeight = ''), 500);
-  };
-
   return (
     <div className="container">
       <section aria-labelledby="hero-title" className="hero">
         <div className="hero__box">
-          <div className="profile" onPointerEnter={lockBox} onPointerLeave={unlockBox}>
-            <img className="profile__avatar" src="assets/avatar-v2.avif" alt="" width="48" height="48" />
+          <div className="profile">
+            <img className="profile__avatar" src="assets/avatar-v2.avif" alt="" width="64" height="64" />
             <p className="profile__text">
               <span className="profile__name">{t.hero.name}</span>
               <span className="profile__role">{t.hero.role}</span>

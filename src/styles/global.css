@@ -1941,11 +1941,11 @@ p {
 .profile {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 .profile__avatar {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   flex: none;
   border-radius: 50%;
   object-fit: cover;
@@ -1959,43 +1959,27 @@ p {
   min-width: 0;
 }
 .profile__name {
+  font-size: 18px;
   font-weight: var(--w-med);
   color: var(--ink);
 }
 .profile__role {
-  font-size: var(--fs-sm);
+  font-size: 15px;
   color: var(--muted);
 }
-
-/* Hero profile focus: hovering the photo (or name) enlarges the photo, name and
-   role, while the headline shrinks to make room, so the box keeps its size. */
-.profile__avatar,
-.profile__name,
-.profile__role,
-.hero__title {
-  transition:
-    width 0.4s cubic-bezier(0.3, 0.8, 0.4, 1),
-    height 0.4s cubic-bezier(0.3, 0.8, 0.4, 1),
-    font-size 0.4s cubic-bezier(0.3, 0.8, 0.4, 1);
-}
-.hero__box:has(.profile:hover) .profile__avatar {
-  width: 88px;
-  height: 88px;
-}
-.hero__box:has(.profile:hover) .profile__name {
-  font-size: 22px;
-}
-.hero__box:has(.profile:hover) .profile__role {
-  font-size: 17px;
-}
-.hero__box:has(.profile:hover) .hero__title {
-  font-size: calc(var(--fs-display) * 0.66);
-}
-@media (prefers-reduced-motion: reduce) {
-  .profile__avatar,
-  .profile__name,
-  .profile__role,
-  .hero__title {
-    transition: none;
+/* Phones: a bit smaller, so the role stays on one line. */
+@media (max-width: 559px) {
+  .profile {
+    gap: 12px;
+  }
+  .profile__avatar {
+    width: 56px;
+    height: 56px;
+  }
+  .profile__name {
+    font-size: 17px;
+  }
+  .profile__role {
+    font-size: 14px;
   }
 }
