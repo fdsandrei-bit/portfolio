@@ -776,8 +776,14 @@ p {
 .hero__title {
   margin: 0;
   font-size: calc(var(--fs-display) * 0.8);
-  font-weight: var(--heading-weight);
+  font-weight: 500; /* a touch lighter than other headings, so the accent words stand out */
   letter-spacing: var(--display-track);
+}
+/* Highlighted words (*word* in strings.ts). */
+.hero__accent {
+  font-family: 'Bricolage Grotesque', var(--font-display);
+  font-style: normal;
+  font-weight: 700;
 }
 .hero__sub {
   margin: 0;

@@ -28,7 +28,7 @@ export function Home() {
             </p>
           </div>
           <h1 id="hero-title" className="hero__title">
-            {t.hero.h1}
+            {t.hero.h1.split(/\*(.+?)\*/).map((part, i) => (i % 2 ? <em key={i} className="hero__accent">{part}</em> : part))}
           </h1>
           <p className="hero__sub">{t.hero.sub}</p>
           <div className="btn-row">
