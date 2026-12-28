@@ -383,7 +383,7 @@ p {
   background: var(--nav-on-bg);
 }
 /* Desktop nav: icon-only buttons; the label slides out to the right of the
-   icon on hover / keyboard focus. It stays in the DOM, so screen readers
+   icon on hover / keyboard focus, and stays out on the current page. It stays in the DOM, so screen readers
    still read it. */
 .nav-icon {
   --icon-size: 22px;
@@ -401,13 +401,15 @@ p {
     opacity 0.2s;
 }
 .site-nav a:hover .nav-label,
-.site-nav a:focus-visible .nav-label {
+.site-nav a:focus-visible .nav-label,
+.site-nav a[aria-current='page'] .nav-label {
   max-width: 120px;
   margin-left: 8px;
   opacity: 1;
 }
 .site-nav a:hover,
-.site-nav a:focus-visible {
+.site-nav a:focus-visible,
+.site-nav a[aria-current='page'] {
   padding-right: 16px;
 }
 /* Mobile menu keeps icon and label side by side. */
