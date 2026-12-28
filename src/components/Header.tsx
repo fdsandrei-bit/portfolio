@@ -44,7 +44,6 @@ export function Header() {
           {wide ? (
             <>
               <nav aria-label={t.navLabel} className="site-nav">
-                <Liquid activeIndex={NAV.indexOf(current)} />
                 <ul className="list-reset">{items}</ul>
               </nav>
               <span aria-hidden="true" className="site-header__divider" />

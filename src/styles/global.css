@@ -348,8 +348,6 @@ p {
 .site-nav {
   position: relative;
   margin-right: auto;
-  --liquid-on: var(--nav-on-bg);
-  --liquid-hover: var(--nav-hover-bg);
 }
 .site-nav li {
   position: relative;
@@ -373,13 +371,16 @@ p {
 .site-nav a {
   transition:
     color 0.3s,
+    background-color 0.3s,
     padding 0.35s cubic-bezier(0.3, 0.8, 0.4, 1);
 }
 .site-nav a:hover {
   color: var(--nav-hover-fg);
+  background: var(--nav-hover-bg);
 }
 .site-nav a[aria-current='page'] {
   color: var(--nav-on-fg);
+  background: var(--nav-on-bg);
 }
 /* Desktop nav: icon-only buttons; the label slides out to the right of the
    icon on hover / keyboard focus. It stays in the DOM, so screen readers
